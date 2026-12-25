@@ -3,7 +3,7 @@ import others from '../../data/gold/others.txt'
 import patternFile from '../../data/gold/patterns.txt'
 import samples from '../../data/patterns.txt'
 import shots from '../../data/shots.txt'
-import { checkAnalysis } from '../../src/shared/check'
+import { checkAnalysis, isMissingMeaning } from '../../src/shared/check'
 import { type Entry, readCorpus } from '../../src/shared/corpus'
 import { PATTERNS } from '../../src/shared/grammar'
 
@@ -38,7 +38,7 @@ describe('採点用の正解', () => {
   })
 
   it.each(rest.map((e) => [e.id, e] as const))('%s は、語の意味のほかの検査に通る', (_, e) => {
-    expect(issues(e).filter((i) => !i.message.endsWith('に意味がない'))).toEqual([])
+    expect(issues(e).filter((i) => !isMissingMeaning(i))).toEqual([])
     if (e.readings.length > 1) expect(e.why).not.toBeNull()
   })
 })

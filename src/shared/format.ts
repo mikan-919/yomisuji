@@ -159,9 +159,9 @@ export function placeBrackets(tokens: readonly Token[], line: string): Placed | 
     let same = 0
     while (same < key.length && key[same] === text[same]) same++
     const near = [...startAt].findLast(([start]) => start <= same)?.[1] ?? 0
-    return key.length < text.length
-      ? fail(3, `いちばん外側の段で、「${tokens[near]?.text}」の近くの語が抜けている`)
-      : fail(1, `「${tokens[near]?.text}」の近くに、英文にない語がある`)
+    const rest = spacedText(tokens, near)
+    const check = key.length < text.length ? 3 : 1
+    return fail(check, `語の順番か数が英文と違う。ここから先を、英文のとおりに写す: ${rest}`)
   }
 
   const mark = (name: string, from: number, to: number) =>

@@ -17,7 +17,7 @@ describe('正しい答えは、検査に落ちずに、全部の値がそろう'
     const ai = fakeAi(writeAnswer(e.tokens, e))
     const events: AnalyzeEvent[] = []
     const used = { neurons: 0 }
-    const result = await attempt(ai, MAIN, e.tokens, [], (x) => events.push(x), used)
+    const result = await attempt(ai, MAIN, e.tokens, undefined, (x) => events.push(x), used)
     expect(result.issues).toEqual([])
     const plain = (r: Reading) => ({ brackets: r.brackets, words: r.words, links: r.links })
     expect(result.analysis?.readings.map(plain)).toEqual(e.readings.map(plain))

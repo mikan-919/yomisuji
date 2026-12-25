@@ -2,7 +2,7 @@ import { env } from 'cloudflare:workers'
 import { drizzle } from 'drizzle-orm/d1'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import patterns from '../../data/patterns.txt'
-import { BUDGET, MAIN, STRONG } from '../../src/server/models'
+import { BUDGET, MAIN } from '../../src/server/models'
 import { analyses, reports, shares, usage, visitors } from '../../src/server/schema'
 import { cleanUp } from '../../src/server/store'
 import { readCorpus } from '../../src/shared/corpus'
@@ -78,7 +78,7 @@ describe('解析', () => {
     const events = await analyze(ai, sentence)
     expect(types(events)).toContain('retry')
     expect(last(events)).toEqual({ type: 'done' })
-    expect(ai.calls.map((c) => c.model)).toEqual([MAIN.id, STRONG.id])
+    expect(ai.calls).toHaveLength(2)
     expect(ai.calls[1]?.user).toContain('いちばん外側の段に、V がない')
     expect(await db.select().from(usage)).toMatchObject([{ analyses: 1, retries: 1, failures: 0 }])
   })
@@ -99,11 +99,11 @@ describe('解析', () => {
   it('途中で切れた答えは、検査 3 で落ちる', async () => {
     const ai = fakeAi(good.split('\n').slice(0, 5).join('\n'), good)
     const events = await analyze(ai, sentence)
-    expect(ai.calls[1]?.user).toContain('に意味がない')
+    expect(ai.calls[1]?.user).toContain('意味の行がない語がある: ')
     expect(last(events)).toEqual({ type: 'done' })
   })
 
-  it('混んでいたら、もう一方のモデルを試す', async () => {
+  it('混んでいたら、もう一度だけ試す', async () => {
     const ai = fakeAi(new Error('3040: Capacity temporarily exceeded'), good)
     expect(last(await analyze(ai, sentence))).toEqual({ type: 'done' })
   })

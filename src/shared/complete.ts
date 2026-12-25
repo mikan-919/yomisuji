@@ -20,7 +20,7 @@ import {
   wordIndexes,
 } from './tree'
 import type { Bracket, Link, Token } from './types'
-import { imagined, tenseOf } from './verbs'
+import { imagined, isParticiple, tenseOf } from './verbs'
 
 /** 括弧の形をそろえ、書かれていない値を足す。モデルが書いたかかり先は、決まりと合えば残す */
 export function complete(
@@ -88,8 +88,14 @@ function fillVerbs(tokens: readonly Token[], brackets: Bracket[]) {
       else if (tense !== undefined) main.sense = tense
       else if (parent && !hasTense(parent, level))
         main.sense = parent.kind !== '不定詞句' && isPastParticiple(tokens, main) ? PASSIVE : null
-      if (parent && hidesObject(tokens, brackets, parent, level))
-        main.objectAt ??= headOf(tokens, brackets, bracketById(brackets, parent.parent) ?? parent)
+      if (parent && hidesObject(tokens, brackets, parent, level)) {
+        const noun = headOf(tokens, brackets, bracketById(brackets, parent.parent) ?? parent)
+        // something I need to tell you の something は、need ではなく to tell の目的語
+        const inner = level.find((b) => b.role === 'O' && b.kind === '不定詞句')
+        const verb = inner && childrenOf(brackets, inner.id).find((b) => b.role === 'V')
+        const holder = verb ?? main
+        holder.objectAt ??= noun
+      }
       const start = n === 0 ? 0 : (parts[0]?.from ?? main.from)
       const end = groups[n + 1]?.parts[0]?.from ?? Number.POSITIVE_INFINITY
       const mine = level.filter((b) => b.from >= start && b.from < end)
@@ -103,8 +109,10 @@ function fillVerbs(tokens: readonly Token[], brackets: Bracket[]) {
 }
 
 /** 「〜された」と読む分詞(Written in simple English、as planned) */
-const isPastParticiple = (tokens: readonly Token[], v: Bracket): boolean =>
-  !wordIndexes(tokens, v.from, v.to).some((i) => /(?:ing|^to)$/i.test(tokens[i]?.text ?? ''))
+const isPastParticiple = (tokens: readonly Token[], v: Bracket): boolean => {
+  const words = wordIndexes(tokens, v.from, v.to).map((i) => keyOf(tokens[i]?.text ?? ''))
+  return words.some((w) => isParticiple(w)) && !words.some((w) => w.endsWith('ing') || w === 'to')
+}
 
 /** 中に骨組みがあるのに、時制のない形 */
 const NON_FINITE: ReadonlySet<Kind> = new Set<Kind>(['不定詞句', '動名詞句', '分詞句', '分詞構文'])

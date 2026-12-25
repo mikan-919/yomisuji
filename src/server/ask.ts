@@ -51,7 +51,7 @@ export async function* ask(
         stream: true,
         stream_options: { include_usage: true },
         temperature: 0,
-        max_completion_tokens: 6_000,
+        max_completion_tokens: 4_000,
         ...model.options,
       },
       // 同じ指示を続けて使うので、同じ機械に送ると、指示を読み直す時間が省ける

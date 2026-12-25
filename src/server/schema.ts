@@ -39,7 +39,7 @@ export const shares = sqliteTable(
 export const usage = sqliteTable('usage', {
   day: text('day').primaryKey(),
   analyses: integer('analyses').notNull().default(0),
-  /** 上位のモデルで作り直した数 */
+  /** 検査に落ちて、作り直した数 */
   retries: integer('retries').notNull().default(0),
   /** 作り直しても解析できなかった数 */
   failures: integer('failures').notNull().default(0),

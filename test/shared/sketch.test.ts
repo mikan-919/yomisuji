@@ -105,7 +105,7 @@ describe('書き方のゆれを、規則どおりの形にそろえる', () => {
       'for 〜 を不定詞句の外に置く',
       'The box is too heavy for me to carry.',
       'S:NP[The box] V[is] C:ADJP[too heavy] M:INF:意味上の主語[for me] M:INF:程度[V[to carry]].',
-      'S:NP[The box] V[is] C:ADJP[too heavy] M:INF:程度[M:PP:意味上の主語[for me] V@box[to carry]].',
+      'S:NP[The box] V[is] C:ADJP[too heavy] M:INF:程度[M:PP:意味上の主語[for me] V[to carry]].',
     ],
     [
       '本当の主語を修飾語とみなす',

@@ -35,9 +35,9 @@ const FORMAT = `# 返す形
 - 動詞のまとまりは V とだけ書く。動詞が 1 語なら時制を付けて「V:現在」「V:過去」とする。
 - つなぎの語は J とだけ書く。
 - 名詞を後ろから説明する句や節は、その名詞の括弧の中に入れて、役割を書かずに種類だけを書く。NP[the book PP[on the desk]]
-- 不定詞の目的語にあたる語が前に出ているときは、その語を @ で示す。a book INF[V@book[to read]]
+- 節(NCL ADJCL ADVCL)と INF・GER・PART・PCON の中は、必ず S・V・O・C・M・J に分ける。the mountain PART[V[covered] M:PP:手段[with snow]]
 
-2 行目からは語。句読点のほかの全部の語を、左から順に 1 行に 1 語ずつ「語 品詞 意味」と書く。意味は、この文での意味を 10 字以内の日本語で書く。冠詞や前置詞にも付ける。
+2 行目からは語。品詞の略号は、この行だけに使う。句読点のほかの全部の語を、左から順に 1 行に 1 語ずつ「語 品詞 意味」と書く。意味は、この文での意味を 10 字以内の日本語で書く。冠詞や前置詞にも付ける。
 熟語があれば、最後に「idiom 最初の語..最後の語 意味」と書く。
 
 ${SECOND_READING_RULE}出すときは、「=」だけの行のあとに、読み 2 の構造の行と、意味が変わる語の行、「? 読みが分かれる理由」の行を書く。
@@ -92,20 +92,25 @@ const asTurns = (e: Entry): Message[] => [
   { role: 'assistant', content: writeAnswer(e.tokens, e) },
 ]
 
-/** モデルに送る会話。previous は、前に作った答えが落ちた検査 */
-export const structureMessages = (
+/** モデルに送る会話。検査に落ちた答えがあれば、それを見せて、間違いを直させる */
+export function structureMessages(
   tokens: readonly Token[],
-  previous: readonly Issue[] = [],
-): Message[] => {
-  const problems = [...new Set(previous.map((i) => i.message))].slice(0, 5)
-  const again =
-    problems.length === 0
-      ? ''
-      : `\n\n前に作った答えには、次の間違いがあった。同じ間違いをせずに、はじめから作り直す。\n${list(problems)}`
-  return [
+  failed?: { answer: string; issues: readonly Issue[] },
+): Message[] {
+  const start: Message[] = [
     { role: 'system', content: STRUCTURE_PROMPT },
     ...SHOTS.filter((e) => TALK.includes(e.id)).flatMap(asTurns),
-    { role: 'user', content: structureInput(tokens) + again },
+    { role: 'user', content: structureInput(tokens) },
+  ]
+  if (!failed) return start
+  const problems = [...new Set(failed.issues.map((i) => i.message))].slice(0, 5)
+  return [
+    ...start,
+    { role: 'assistant', content: failed.answer },
+    {
+      role: 'user',
+      content: `この答えには間違いがある。直して、1 行目から全部書き直す。\n${list(problems)}`,
+    },
   ]
 }
 

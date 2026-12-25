@@ -9,20 +9,12 @@ export type Model = {
   options: Record<string, unknown>
 }
 
-/** 構造と解説を作る */
+/** 構造と解説を作る。検査に落ちた構造を直すのも、同じモデルに頼む */
 export const MAIN: Model = {
   id: '@cf/google/gemma-4-26b-a4b-it',
   input: 9_091,
   output: 27_273,
   options: { chat_template_kwargs: { enable_thinking: false } },
-}
-
-/** 検査で落ちたときに、1 回だけ構造を作り直す */
-export const STRONG: Model = {
-  id: '@cf/openai/gpt-oss-120b',
-  input: 31_818,
-  output: 68_182,
-  options: { reasoning_effort: 'low' },
 }
 
 /**

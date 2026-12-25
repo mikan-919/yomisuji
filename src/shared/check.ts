@@ -13,6 +13,7 @@ import {
   SENTENCE_PATTERNS,
   SKELETON_KINDS,
 } from './grammar'
+import { startsWithPreposition } from './prepositions'
 import { isPunct, keyOf } from './tokenize'
 import {
   ancestorsOf,
@@ -36,29 +37,6 @@ const textOf = (tokens: readonly Token[], from: number, to = from): string =>
 
 const inside = (tokens: readonly Token[], ...indexes: (number | null)[]): boolean =>
   indexes.every((i) => i === null || (Number.isInteger(i) && i >= 0 && i < tokens.length))
-
-// ---------------------------------------------------------------------------
-// 前置詞
-// ---------------------------------------------------------------------------
-
-/** 1 語で前置詞になる語。than と as は、後ろに動詞がなければ前置詞とみなす */
-const PREPOSITIONS = new Set(
-  (
-    'aboard about above across after against along alongside amid among amongst around as at ' +
-    'before behind below beneath beside besides between beyond but by circa concerning considering ' +
-    'depending despite down during except excepting excluding following for from given in including ' +
-    'inside into like minus near nearer nearest notwithstanding of off on onto opposite out outside ' +
-    'over past per plus regarding round save since than through throughout till to toward towards ' +
-    'under underneath unlike until unto up upon versus vs via with within without worth'
-  ).split(' '),
-)
-/** 2 語以上で 1 つの前置詞になるものの、最初の語(because of、according to) */
-const PREPOSITION_STARTS = new Set(
-  (
-    'according ahead apart because contrary due instead next owing prior rather regardless such ' +
-    'thanks together along close relative subsequent irrespective courtesy'
-  ).split(' '),
-)
 
 // ---------------------------------------------------------------------------
 // 1 つずつ調べる検査
@@ -101,7 +79,8 @@ export function checkBracket(
   if (b.kind === '前置詞句') {
     const words = wordIndexes(tokens, b.from, b.to)
     if (words.length < 2) fail(5, 'は 1 語しかないので、前置詞句ではない')
-    else if (!startsWithPreposition(tokens, b)) fail(5, 'が、前置詞で始まっていない')
+    else if (!startsWithPreposition(words.map((i) => keyOf(tokens[i]?.text ?? ''))))
+      fail(5, 'が、前置詞で始まっていない')
     if (b.func !== '形容詞的' && b.func !== '副詞的') fail(5, 'の働きが、形容詞的か副詞的ではない')
   }
 
@@ -155,16 +134,6 @@ function valueProblems(b: Bracket): string[] {
   return out
 }
 
-/** 並んだ前置詞句の前に付くつなぎ(both in Tokyo and in Osaka) */
-const PAIR_STARTS = new Set(['both', 'either', 'neither', 'not', 'only'])
-
-function startsWithPreposition(tokens: readonly Token[], b: Bracket): boolean {
-  const keys = wordIndexes(tokens, b.from, b.to).map((i) => keyOf(tokens[i]?.text ?? ''))
-  const [head, next] = keys.slice(keys.findIndex((key) => !PAIR_STARTS.has(key)))
-  if (head === undefined || next === undefined) return false
-  return PREPOSITIONS.has(head) || (PREPOSITION_STARTS.has(head) && PREPOSITIONS.has(next))
-}
-
 /** 語の意味が 1 つ届くたびに調べる(1・4・8) */
 export function checkWord(tokens: readonly Token[], w: Word): Issue[] {
   const text = textOf(tokens, w.i)
@@ -205,15 +174,26 @@ export function checkStructure(tokens: readonly Token[], reading: Reading): Issu
 
 function checkCoverage(tokens: readonly Token[], { brackets }: Reading): Issue[] {
   const issues: Issue[] = []
+  const list = (words: number[]) => words.map((i) => textOf(tokens, i)).join('、')
   const cover = (parent: Bracket | null) => {
     const level = childrenOf(brackets, parent?.id ?? null)
-    for (const i of wordIndexes(tokens, parent?.from ?? 0, parent?.to ?? tokens.length - 1)) {
-      const count = level.filter((b) => b.from <= i && i <= b.to).length
-      if (count === 1) continue
-      const where = parent ? `「${textOf(tokens, parent.from, parent.to)}」の中` : 'いちばん外側'
-      const problem = count === 0 ? 'どの括弧にも入っていない' : '2 つ以上の括弧に入っている'
-      issues.push({ check: 3, message: `${textOf(tokens, i)} が、${where}で${problem}` })
-    }
+    const count = (i: number) => level.filter((b) => b.from <= i && i <= b.to).length
+    const words = wordIndexes(tokens, parent?.from ?? 0, parent?.to ?? tokens.length - 1)
+    const free = words.filter((i) => count(i) === 0)
+    const twice = words.filter((i) => count(i) > 1)
+    const where = parent ? `「${textOf(tokens, parent.from, parent.to)}」の中` : 'いちばん外側の段'
+    if (parent && level.length === 0)
+      issues.push({ check: 3, message: `${where}を、S・V・O・C・M・J に分けていない` })
+    else if (free.length > 0)
+      issues.push({
+        check: 3,
+        message: `${where}に、どの括弧にも入っていない語がある: ${list(free)}`,
+      })
+    if (twice.length > 0)
+      issues.push({
+        check: 3,
+        message: `${where}に、2 つの括弧に入っている語がある: ${list(twice)}`,
+      })
   }
   cover(null)
   for (const b of brackets) {
@@ -222,6 +202,13 @@ function checkCoverage(tokens: readonly Token[], { brackets }: Reading): Issue[]
   return issues
 }
 
+const NO_MEANING = '意味の行がない語がある'
+const noMeaning = (tokens: readonly Token[], words: readonly number[]): string =>
+  `${NO_MEANING}: ${words.map((i) => textOf(tokens, i)).join('、')}`
+
+/** 語の意味が足りないだけの間違いか。採点用の正解には、語の意味を付けていない */
+export const isMissingMeaning = (i: Issue): boolean => i.message.startsWith(NO_MEANING)
+
 /** 語の意味がそろったら調べる(1・3・4・8) */
 export function checkWords(tokens: readonly Token[], { words }: Reading): Issue[] {
   const missing = wordIndexes(tokens, 0, tokens.length - 1).filter(
@@ -229,7 +216,7 @@ export function checkWords(tokens: readonly Token[], { words }: Reading): Issue[
   )
   return [
     ...words.flatMap((w) => checkWord(tokens, w)),
-    ...missing.map((i) => ({ check: 3, message: `${textOf(tokens, i)} に意味がない` })),
+    ...(missing.length > 0 ? [{ check: 3, message: noMeaning(tokens, missing) }] : []),
   ]
 }
 

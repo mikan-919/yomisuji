@@ -34,9 +34,11 @@ export const onlyAuxiliaries = (texts: readonly string[]): boolean => {
   )
 }
 
-/** 過去分詞らしい形。’d が had か would かを見分けるのに使う */
-const isParticiple = (w: string): boolean =>
-  /(?:ed|en|wn|ne|ght|lt|pt|ft|nt|ade|aid|eard|ood|ung|unk|ost|un)$/.test(w)
+/** 過去分詞らしい形 */
+export const isParticiple = (w: string): boolean =>
+  /(?:ed|en|wn|one|ght|lt|pt|ft|nt|ade|aid|eard|ood|ung|unk|ost|gun|run|old|und|come|hit|put|cut|set|read|hurt)$/.test(
+    w,
+  )
 
 /** to の前までを 1 つの助動詞とみなす形。to の次の場所と、時制を返す */
 function semiModal(list: readonly string[]): { next: number; tense: string } | null {

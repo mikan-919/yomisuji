@@ -99,8 +99,11 @@ test('解析中: 入れた文をすぐ出し、括弧と意味のあとに解説
   await button(page, /付帯状況/).click()
   await expect(explanation(page)).toContainText('listening にかかる。')
   await expect(explanation(page)).toContainText('準備中…')
+  // 典型構文も、この文での意味が届くまでは、いつもの意味を出す
+  await expect(page.locator('.card')).toContainText('付帯状況「O が〜の状態で」')
   release()
   await expect(explanation(page)).toContainText('with + 名詞 + 状態の形。')
+  await expect(page.locator('.card')).toContainText('目を閉じた状態で')
 })
 
 test('読み直し中: 検査に落ちたら薄くして、作り直した結果に置き換える', async ({ page }) => {

@@ -6,14 +6,13 @@
  *   very busy          モデルが混んでいる
  *   phone              解説だけ、1 回目に失敗する
  *   data/ にない文     検査に通らない
- *   test/shared/structures.txt の long   1 回目は検査に落ちて、作り直す
+ *   test/shared/structures.txt の long   1 回目は検査に落ちて、書き直す
  */
 import home from '../data/home.txt'
 import notes from '../data/notes.txt'
 import patterns from '../data/patterns.txt'
 import shots from '../data/shots.txt'
 import worker from '../src/server'
-import { MAIN } from '../src/server/models'
 import { readCorpus } from '../src/shared/corpus'
 import { spacedText } from '../src/shared/format'
 import { readNotes } from '../src/shared/notes'
@@ -42,8 +41,9 @@ function reply(answer: string, speed: number): ReadableStream<Uint8Array> {
 }
 
 const fakeModel = (speed: number) => ({
-  async run(model: string, { messages }: { messages: { content: string }[] }) {
-    const user = messages.at(-1)?.content ?? ''
+  async run(_model: string, { messages }: { messages: { content: string }[] }) {
+    const user = messages.findLast((m) => m.content.startsWith('英文: '))?.content ?? ''
+    const isRetry = messages.at(-1)?.content !== user
     const sentence = user.match(/^英文: (.*)$/m)?.[1] ?? ''
     const isNotes = /^w\d+ .* = /m.test(user)
     await new Promise((resolve) => setTimeout(resolve, 600))
@@ -61,13 +61,15 @@ const fakeModel = (speed: number) => ({
     if (!isNotes) {
       const answer = writeAnswer(entry.tokens, entry)
       // 長い文では、1 回目を途中で間違えて、読み直し中の画面を出す
-      const broken = entry.id === 'long' && model === MAIN.id
+      const broken = entry.id === 'long' && !isRetry
       return reply(broken ? answer.replace(/(\n\w+) v /, '$1 表にない品詞 ') : answer, speed)
     }
     const known = written.get(entry.id)
-    const keys = [...user.matchAll(/^(2?[bw]\d+) (.*?) = /gm)]
+    const keys = [...user.matchAll(/^(2?[bwp]\d+) (.*?) = /gm)]
+    const hits = entry.readings[0]?.hits ?? []
     const lines = keys.map(([, key = '', text]) => {
-      const note = known?.notes[key as keyof typeof known.notes]
+      const hit = key.startsWith('p') ? hits[Number(key.slice(1)) - 1]?.meaning : undefined
+      const note = hit ?? known?.notes[key as keyof typeof known.notes]
       return `${key} ${note ?? `「${text}」の解説。手元で動かすときの、仮の文`}`
     })
     const translation = `T ${known?.translation ?? '手元で動かすときの、仮の訳。'}`

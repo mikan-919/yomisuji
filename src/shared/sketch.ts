@@ -21,7 +21,6 @@ import {
   shapeOf,
   shareWords,
   spacedText,
-  wordFor,
   wordsToWrite,
   writeHits,
   writeStructure,
@@ -64,7 +63,7 @@ const KIND_ALIASES = table<string>({
 })
 
 const SENSE_ALIASES = table<string>({
-  時: '時間 期間 時期 日時 時点',
+  時: '時間 期間 時期 日時 時点 期限 期日',
   場所: '方向 起点 終点 目的地 出発点 到達点 着点 位置 範囲',
   様態: '状態 様子 仕方 方法 資格 役割 立場',
   手段: '道具 材料 方式',
@@ -113,13 +112,14 @@ function kindFor(label: Label, first: string, size: number): Kind | null {
 }
 
 /** 品詞の「rel」を札に書いた関係詞や疑問詞に、節の中での役割を付ける */
-function asRelative(label: Label, word: string, next: Label['role']) {
-  if (label.kind || label.role || !label.unknown.some((x) => /^(?:rel|wh)$/i.test(x))) return
-  const [, sense] = word.match(/^(?:where|when|why|how)$/) ? [word, ADVERBIAL[word]] : []
-  label.role = sense ? 'M' : next === 'V' ? 'S' : 'O'
+function asRelative(label: Label, word: string, hasSubject: boolean) {
+  if (label.kind || label.role || !label.unknown.some((x) => RELATIVE.test(x))) return
+  const sense = ADVERBIAL[word]
+  label.role = sense ? 'M' : hasSubject ? 'O' : 'S'
   label.kind = sense ? '副詞句' : '名詞句'
   label.sense = sense ?? null
 }
+const RELATIVE = /^(?:rel|wh|関係詞|疑問詞|関係代名詞|関係副詞)$/i
 const ADVERBIAL: Readonly<Record<string, string>> = {
   where: '場所',
   when: '時',
@@ -242,7 +242,9 @@ export class SketchReader {
 
   private readStructure(line: string): ReaderEvent[] {
     const { tokens, now } = this
-    const text = `${this.pending} ${line}`.trim()
+    // 「wh whether」のように、語の前に品詞の略号を書いたものは、略号を除く
+    const plain = line.replace(/(^|[\s[])(?:wh|rel|conj|pron|prep|aux|ving|ved)\s+(?=\S)/g, '$1')
+    const text = `${this.pending} ${plain}`.trim()
     const placed = placeBrackets(tokens, text)
     if (placed === 'open') {
       this.pending = text
@@ -251,10 +253,11 @@ export class SketchReader {
     this.pending = ''
     for (const { check, message } of placed.issues) this.fail(check, message)
     const brackets: Bracket[] = []
-    for (const [n, { bracket: b, label }] of placed.brackets.entries()) {
+    for (const { bracket: b, label } of placed.brackets) {
       const words = tokens.slice(b.from, b.to + 1).filter((t) => !isPunct(t))
-      const next = placed.brackets[n + 1]
-      asRelative(label, keyOf(words[0]?.text ?? ''), next?.label.role ?? null)
+      const beside = placed.brackets.filter((x) => x.bracket.parent === b.parent)
+      const hasSubject = beside.some((x) => x.label.role === 'S')
+      asRelative(label, keyOf(words[0]?.text ?? ''), hasSubject)
       const kind = kindFor(label, keyOf(words[0]?.text ?? ''), words.length)
       if (!kind) this.fail(4, `「${words.map((t) => t.text).join(' ')}」に、役割と種類の札がない`)
       const sense = senseFor(label)
@@ -389,11 +392,7 @@ export function writeSketch(tokens: readonly Token[], { brackets }: Reading): st
     )
     if (texts && tenseOf(texts) === undefined && b.sense && !b.sense.endsWith('受動態'))
       parts.push(b.sense.replace(/^仮定法/, ''))
-    const parent = brackets.find((x) => x.id === b.parent)
-    const isHidden = b.objectAt !== null && parent?.kind !== '形容詞節'
-    return isHidden && b.objectAt !== null
-      ? `${parts.join(':')}@${wordFor(tokens, b.objectAt, b.from, b.to, 'before')}`
-      : parts.join(':')
+    return parts.join(':')
   })
 }
 
