@@ -8,3 +8,4 @@ worker-configuration.d.ts
 playwright-report/
 test-results/
 *.tsbuildinfo
+results/

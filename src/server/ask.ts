@@ -62,8 +62,8 @@ export async function* ask(
         tokens.input = guess.input = chunk.usage.prompt_tokens ?? guess.input
         tokens.output = chunk.usage.completion_tokens ?? tokens.output
       }
-      const text = chunk.choices?.[0]?.delta?.content ?? chunk.response
-      if (!text) continue
+      const text = textOf(chunk)
+      if (text === '') continue
       line += text
       if (!chunk.usage) tokens.output += text.length / CHARS_PER_TOKEN
       for (let at = line.indexOf('\n'); at >= 0; at = line.indexOf('\n')) {
@@ -77,8 +77,12 @@ export async function* ask(
   if (line !== '') yield line
 }
 
+/** モデルによって、OpenAI と同じ形か、response だけの形で届く */
+export const textOf = (chunk: Chunk): string =>
+  chunk.choices?.[0]?.delta?.content ?? chunk.response ?? ''
+
 /** SSE の data: の行を JSON として読む */
-async function* readEvents(body: ReadableStream<Uint8Array>): AsyncGenerator<Chunk> {
+export async function* readEvents(body: ReadableStream<Uint8Array>): AsyncGenerator<Chunk> {
   const decoder = new TextDecoder()
   let rest = ''
   for await (const bytes of body) {

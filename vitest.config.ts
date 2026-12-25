@@ -15,7 +15,11 @@ export default defineConfig({
     projects: [
       {
         plugins: [text],
-        test: { name: 'unit', include: ['test/{shared,client}/**/*.test.ts'], environment: 'node' },
+        test: {
+          name: 'unit',
+          include: ['test/{shared,client,scripts}/**/*.test.ts'],
+          environment: 'node',
+        },
       },
       {
         plugins: [

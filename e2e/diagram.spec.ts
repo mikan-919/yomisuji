@@ -33,7 +33,7 @@ async function open(page: Page, query: string) {
   page.on('pageerror', (error) => {
     throw error
   })
-  await page.goto(`/e2e/diagram.html?id=${query}`)
+  await page.goto(`http://localhost:5199/e2e/diagram.html?id=${query}`)
   await expect(page.locator('.dg')).toBeVisible()
 }
 

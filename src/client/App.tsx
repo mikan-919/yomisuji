@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { type MouseEvent, type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import type { ErrorEvent } from '../shared/events'
 import { RULES_VERSION } from '../shared/grammar'
 import { inputProblem, splitSentences } from '../shared/tokenize'
@@ -121,6 +121,14 @@ export function App({ initial }: { initial: Session | null }): ReactNode {
     if (s) show(s, `/?example=${id}`)
   }
 
+  const goHome = (e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return
+    // 結果の画面も URL は / なので、リンクのままでは再読み込みになり、同じ文が開いてしまう
+    e.preventDefault()
+    setChoices([])
+    show(null)
+  }
+
   const submit = () => {
     const sentences = splitSentences(text)
     const code = sentences.length > 1 ? null : inputProblem(sentences[0] ?? '')
@@ -136,7 +144,9 @@ export function App({ initial }: { initial: Session | null }): ReactNode {
     <div className="page" data-view={session ? 'result' : 'home'}>
       <header className="top">
         <Name className="brand">
-          <a href="/">読み筋</a>
+          <a href="/" onClick={goHome}>
+            読み筋
+          </a>
         </Name>
         {!session && <p className="lead">英文の組み立てを、文の下の括弧で見せます。</p>}
         <Ask text={text} onText={setText} onSubmit={submit} compact={session !== undefined} />

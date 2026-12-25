@@ -7,7 +7,7 @@ import type { Bracket, Link, Reading, Token } from '../src/shared/types'
 export type Difference = { what: string; where: string; left: string; right: string }
 
 /** 端の句読点を除いた範囲。[the town,] と [the town] を同じとみなす */
-const spanOf = (tokens: readonly Token[], from: number, to: number): string => {
+export function rangeOf(tokens: readonly Token[], { from, to }: { from: number; to: number }) {
   const words = wordIndexes(tokens, from, to)
   return `${words[0] ?? from}-${words.at(-1) ?? to}`
 }
@@ -16,7 +16,7 @@ const spanOf = (tokens: readonly Token[], from: number, to: number): string => {
 function bySpan(tokens: readonly Token[], r: Reading): Map<string, Bracket[]> {
   const out = new Map<string, Bracket[]>()
   for (const b of [...r.brackets].sort((a, b) => a.id - b.id)) {
-    const key = spanOf(tokens, b.from, b.to)
+    const key = rangeOf(tokens, b)
     out.set(key, [...(out.get(key) ?? []), b])
   }
   return out

@@ -68,12 +68,18 @@ export type Outcome = {
   error: 'not_english' | 'unreadable' | 'busy' | 'quota' | 'failed' | null
 }
 
-export async function analyze(ai: Runner, tokens: Token[], send: Send): Promise<Outcome> {
+/** 2 つ目のモデルは、1 つ目が検査で落ちたときだけ使う */
+export async function analyze(
+  ai: Runner,
+  tokens: Token[],
+  send: Send,
+  [first, second]: readonly [Model, Model] = [MAIN, STRONG],
+): Promise<Outcome> {
   let cost = 0
   let issues: Issue[] = []
   let error: Outcome['error'] = null
-  for (const model of [MAIN, STRONG]) {
-    const retried = model === STRONG
+  for (const model of [first, second]) {
+    const retried = model === second
     if (retried) send({ type: 'retry' })
     const used: Tokens = { input: 0, output: 0 }
     try {
@@ -99,5 +105,5 @@ export async function analyze(ai: Runner, tokens: Token[], send: Send): Promise<
     // 無料枠はどのモデルでも同じなので、使い切っていたら作り直さない
     if (error === 'not_english' || error === 'quota') break
   }
-  return { analysis: null, model: STRONG.id, cost, retried: true, error }
+  return { analysis: null, model: second.id, cost, retried: true, error }
 }

@@ -6,10 +6,11 @@
     "dev": "vite",
     "dev:server": "wrangler d1 migrations apply yomisuji --local -c dev/wrangler.jsonc && wrangler dev -c dev/wrangler.jsonc --port 8787",
     "build": "vite build",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.server.json",
+    "typecheck": "wrangler types && tsc -p tsconfig.json && tsc -p tsconfig.server.json",
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "vitest run",
+    "e2e": "playwright test --trace off",
     "check": "bun run lint && bun run typecheck && bun run test",
     "deploy": "(wrangler d1 info yomisuji > /dev/null 2>&1 || wrangler d1 create yomisuji) && wrangler d1 migrations apply yomisuji --remote && wrangler deploy"
   },
