@@ -192,3 +192,58 @@ rich adj 裕福な
 is v 〜だ
 not adv 〜ではない
 everything pron すべて
+
+## long
+The scientist who discovered the planet said that it was larger than Earth, adding that the team would continue to watch it until they could find out whether it had water on its surface.
+
+S:NP[The scientist ADJCL[S:NP[who] V:3:過去[discovered] O:NP[the planet]]] V:3:過去[said] O:NCL[J[that] S:NP[it] V:2:過去[was] C:ADJP[larger] M:PP:比較>larger[than Earth]], M:PCON:付帯状況[V:3[adding] O:NCL[J[that] S:NP[the team] V:3:助動詞つき[would continue] O:INF[V:3[to watch] O:NP[it] M:ADVCL:時[J[until] S:NP[they] V:3:助動詞つき[could find out] O:NCL[J[whether] S:NP[it] V:3:過去[had] O:NP[water] M:PP:場所>had[on its surface]]]]]].
+The art その
+scientist n 科学者は
+who rel その人が
+discovered v 発見した
+the art その
+planet n 惑星を
+said v 言った
+that conj 〜と
+it pron それが
+was v 〜だった
+larger adj もっと大きい
+than prep 〜よりも
+Earth n 地球
+adding ving 付け加えて
+that conj 〜と
+the art その
+team n チームは
+would aux 〜だろう
+continue v 続ける
+to to 〜すること
+watch v 観測する
+it pron それを
+until conj 〜するまで
+they pron 彼らが
+could aux 〜できた
+find v 見つけ
+out adv 出す
+whether conj 〜かどうか
+it pron それが
+had v 持っていた
+water n 水を
+on prep 〜の上に
+its pron その
+surface n 表面
+
+## telescope
+I saw the man with a telescope.
+
+? with a telescope は、saw(見た手段)にも the man(持ち物)にもかかる
+S:NP[I] V:3:過去[saw] O:NP[the man] M:PP:手段>saw[with a telescope].
+I pron 私は
+saw v 見た
+the art その
+man n 男の人を
+with prep 〜を使って
+a art 1つの
+telescope n 望遠鏡
+=
+S:NP[I] V:3:過去[saw] O:NP[the man PP>man[with a telescope]].
+with prep 〜を持った

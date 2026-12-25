@@ -46,8 +46,8 @@ export type Analysis = {
 /** 検査で見つかったこと。check は「9 つの検査」の番号 */
 export type Issue = { check: number; message: string }
 
-/** 解説の対象。b3 は括弧 3、w3 は語 3。読み 2 の括弧は 2b3 のように書く */
-export type NoteKey = `b${number}` | `w${number}` | `2b${number}`
+/** 解説の対象。b3 は括弧 3、w3 は語 3。読み 1 と違うところは、読み 2 の番号で 2b3 のように書く */
+export type NoteKey = `${'' | '2'}${'b' | 'w'}${number}`
 
 /** 解説。訳は押されるまで画面に出さない */
 export type Notes = { notes: Partial<Record<NoteKey, string>>; translation: string | null }

@@ -1,0 +1,123 @@
+指示文に入れる手本。採点用の文と、典型構文の見本にある文は使わない。
+
+## gate
+The man standing at the gate asked me where the station was.
+
+S:NP[The man PART>man[V:1[standing] M:PP:場所>standing[at the gate]]] V:4:過去[asked] O:NP[me] O:NCL[M:ADVP:場所>was[where] S:NP[the station] V:1:過去[was]].
+The art その
+man n 男の人が
+standing ving 立っている
+at prep 〜のところに
+the art その
+gate n 門
+asked v たずねた
+me pron 私に
+where wh どこに
+the art その
+station n 駅が
+was v あるか
+
+## letter
+I’m not sure if the letter she sent me was written by Tom.
+
+S:NP[I] V:2:現在[’m not] C:ADJP[sure] M:ADVCL:対象>sure[J[if] S:NP[the letter ADJCL>letter[S:NP[she] V:4:過去@letter[sent] O:NP[me]]] V:3:過去・受動態[was written] M:PP:動作主>written[by Tom]].
+I pron 私は
+’m v 〜だ
+not adv 〜ではない
+sure adj 確かな
+if conj 〜かどうか
+the art その
+letter n 手紙が
+she pron 彼女が
+sent v 送ってくれた
+me pron 私に
+was aux 〜された
+written ved 書か
+by prep 〜によって
+Tom n トム
+
+## turn-off
+Did you turn the TV off before leaving home?
+
+V#verb[Did] S:NP[you] V:3:過去#verb[turn] O:NP[the TV] V#verb[off] M:PP:時>turn[before GER[V:3[leaving] O:NP[home]]]?
+Did aux 〜したか
+you pron あなたは
+turn v 回す
+the art その
+TV n テレビを
+off adv 消して
+before prep 〜の前に
+leaving ger 出ること
+home n 家を
+
+## taller
+He is taller than his father, and both he and his brother want to be pilots.
+
+MAIN[S:NP[He] V:2:現在[is] C:ADJP[taller] M:PP:比較>taller[than his father]], J[and] MAIN[S:NP[J#pair[both] NP[he] J#pair[and] NP[his brother]] V:3:現在[want] O:INF[V:2[to be] C:NP[pilots]]].
+He pron 彼は
+is v 〜だ
+taller adj もっと背が高い
+than prep 〜よりも
+his pron 彼の
+father n 父
+and conj そして
+both conj 両方とも
+he pron 彼
+and conj と
+his pron 彼の
+brother n 兄が
+want v 望む
+to to 〜すること
+be v 〜になる
+pilots n パイロット
+
+## rain
+Walking home in the rain, she found a cat sleeping under a car.
+
+M:PCON:時[V:1[Walking] M:ADVP:場所>Walking[home] M:PP:付帯状況>Walking[in the rain]], S:NP[she] V:5:過去[found] O:NP[a cat] C:PART>cat[V:1[sleeping] M:PP:場所>sleeping[under a car]].
+Walking ving 歩いていて
+home adv 家へ
+in prep 〜の中を
+the art その
+rain n 雨
+she pron 彼女は
+found v 見つけた
+a art 1匹の
+cat n ねこが
+sleeping ving 眠っている
+under prep 〜の下で
+a art 1台の
+car n 車
+P02 Walking..rain 雨の中を歩いて帰っていると(時)
+
+## forget
+“It’s hard for me to forget her,” he said.
+
+O:NCL[S:NP#it[It] V:2:現在[’s] C:ADJP[hard] S:INF#it[M:PP:意味上の主語>forget[for me] V:3[to forget] O:NP[her]]] S:NP[he] V:3:過去[said].
+It pron それは
+’s v 〜だ
+hard adj 難しい
+for prep 〜が
+me pron 私
+to to 〜すること
+forget v 忘れる
+her pron 彼女を
+he pron 彼は
+said v 言った
+P04 It..her 彼女を忘れるのは難しい
+
+## telescope
+I saw the man with a telescope.
+
+? with a telescope は、saw(見た手段)にも the man(持ち物)にもかかる
+S:NP[I] V:3:過去[saw] O:NP[the man] M:PP:手段>saw[with a telescope].
+I pron 私は
+saw v 見た
+the art その
+man n 男の人を
+with prep 〜を使って
+a art 1つの
+telescope n 望遠鏡
+=
+S:NP[I] V:3:過去[saw] O:NP[the man PP>man[with a telescope]].
+with prep 〜を持った

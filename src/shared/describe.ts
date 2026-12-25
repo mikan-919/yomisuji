@@ -1,23 +1,6 @@
 /** 解析結果を日本語で言い表す。用語はすべて grammar.ts の表から取る */
-import {
-  easyWords,
-  isPassive,
-  kindOf,
-  type PatternNo,
-  roleOf,
-  SENTENCE_PATTERNS,
-  sentencePattern,
-} from './grammar'
-import { isPunct } from './tokenize'
-import {
-  ancestorsOf,
-  bracketById,
-  childrenOf,
-  headOf,
-  isCoordinated,
-  primesOf,
-  wordIndexes,
-} from './tree'
+import { easyWords, isPassive, kindOf, type PatternNo, roleOf, sentencePattern } from './grammar'
+import { ancestorsOf, childrenOf, headOf, isCoordinated, primesOf, wordIndexes } from './tree'
 import type { Bracket, Link, Reading, Token, Word } from './types'
 
 /** 範囲の英文。前後の句読点は落とす */
@@ -33,7 +16,7 @@ export function textOf(tokens: readonly Token[], from: number, to: number): stri
 
 /** 英字で終わる言葉のあとにだけ、空白を入れてつなぐ */
 const join = (word: string, rest: string): string =>
-  /[\p{Script=Latin}\p{N}′.]$/u.test(word) ? `${word} ${rest}` : word + rest
+  /[\p{Script=Latin}\p{N}′″‴⁗.]$/u.test(word) ? `${word} ${rest}` : word + rest
 
 /** S′ のような役割の印 */
 export const roleMark = (reading: Reading, b: Bracket): string =>
@@ -238,9 +221,3 @@ const nameWithFunc = (b: Bracket): string =>
 export function inReadingOrder(reading: Reading, parent: number | null = null): Bracket[] {
   return childrenOf(reading.brackets, parent).flatMap((b) => [b, ...inReadingOrder(reading, b.id)])
 }
-
-/** 文にある語のうち、句読点でないもの */
-export const wordsOf = (tokens: readonly Token[]): Token[] => tokens.filter((t) => !isPunct(t))
-
-export const PATTERN_COUNT = SENTENCE_PATTERNS.length
-export { bracketById }

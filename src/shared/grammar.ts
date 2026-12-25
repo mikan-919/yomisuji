@@ -341,7 +341,7 @@ export const RULES = [
       '動詞と組になる副詞は V に入れる(get up、take off)。',
       '疑問文や倒置で助動詞が離れたとき、turn the light off のように副詞が離れたときは、V を 2 つに分けて「離れた動詞」で結ぶ。文型と時制は、意味の中心になる動詞のほうにだけ書く。',
       'be + 過去分詞は、動作を受けていれば受動態の V にする。interested や tired のように状態を表す形容詞なら、V と C に分ける。',
-      'want to do や begin to do は、V と、O の不定詞句に分ける。seem to do や happen to do は、V と、C の不定詞句に分ける。',
+      'want to do や begin to do は、V と、O の不定詞句に分ける。seem to do や happen to do は V と C の不定詞句、keep doing は V と C の分詞句に分ける。',
     ],
   },
   {

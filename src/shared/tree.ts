@@ -33,15 +33,17 @@ const SUBORDINATE: ReadonlySet<Kind> = new Set<Kind>([
   '分詞構文',
 ])
 
+const PRIMES = ['', '′', '″', '‴', '⁗']
+
 /** S′ や V″ の印。内側の節やまとまりに入るたびに 1 つ増える。with + O + C の中も数える */
-export const primesOf = (brackets: readonly Bracket[], b: Bracket): string =>
-  '′'.repeat(
-    ancestorsOf(brackets, b).filter(
-      (a) =>
-        SUBORDINATE.has(a.kind) ||
-        (a.kind === '前置詞句' && childrenOf(brackets, a.id).some((c) => c.role === 'C')),
-    ).length,
-  )
+export function primesOf(brackets: readonly Bracket[], b: Bracket): string {
+  const depth = ancestorsOf(brackets, b).filter(
+    (a) =>
+      SUBORDINATE.has(a.kind) ||
+      (a.kind === '前置詞句' && childrenOf(brackets, a.id).some((c) => c.role === 'C')),
+  ).length
+  return '⁗'.repeat(Math.floor(depth / 4)) + PRIMES[depth % 4]
+}
 
 /** 句読点を除いた語の番号 */
 export function wordIndexes(tokens: readonly Token[], from: number, to: number): number[] {

@@ -92,7 +92,7 @@ export function checkBracket(
   if (b.kind === '前置詞句') {
     const words = wordIndexes(tokens, b.from, b.to)
     if (words.length < 2) fail(5, 'は 1 語しかないので、前置詞句ではない')
-    else if (!startsWithPreposition(tokens, brackets, b)) fail(5, 'が、前置詞で始まっていない')
+    else if (!startsWithPreposition(tokens, b)) fail(5, 'が、前置詞で始まっていない')
     if (b.func !== '形容詞的' && b.func !== '副詞的') fail(5, 'の働きが、形容詞的か副詞的ではない')
   }
 
@@ -146,15 +146,12 @@ function valueProblems(b: Bracket): string[] {
   return out
 }
 
-/** both in Tokyo and in Osaka のように、つなぎで始まるときは次の括弧を見る */
-function startsWithPreposition(
-  tokens: readonly Token[],
-  brackets: readonly Bracket[],
-  b: Bracket,
-): boolean {
-  const first = childrenOf(brackets, b.id)[0]
-  const from = first?.kind === 'つなぎ' && first.from === b.from ? first.to + 1 : b.from
-  const [head, next] = wordIndexes(tokens, from, b.to).map((i) => keyOf(tokens[i]?.text ?? ''))
+/** 並んだ前置詞句の前に付くつなぎ(both in Tokyo and in Osaka) */
+const PAIR_STARTS = new Set(['both', 'either', 'neither', 'not', 'only'])
+
+function startsWithPreposition(tokens: readonly Token[], b: Bracket): boolean {
+  const keys = wordIndexes(tokens, b.from, b.to).map((i) => keyOf(tokens[i]?.text ?? ''))
+  const [head, next] = keys.slice(keys.findIndex((key) => !PAIR_STARTS.has(key)))
   if (head === undefined || next === undefined) return false
   return PREPOSITIONS.has(head) || (PREPOSITION_STARTS.has(head) && PREPOSITIONS.has(next))
 }

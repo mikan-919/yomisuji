@@ -1,0 +1,55 @@
+/* 白黒と罫線だけのテーマ。色は働きだけに使う */
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #5f5f5f;
+  --line: #d9d9d9;
+  --soft: #f4f4f4;
+  --focus: #111111;
+
+  /* 働きの色。verb は動詞とつなぎ */
+  --noun: #2a78d6;
+  --adj: #e2602b;
+  --adv: #119566;
+  --verb: #111111;
+  --tint: 14%;
+
+  --radius: 8px;
+  --font:
+    system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Segoe UI",
+    sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --fg: #f2f2f2;
+    --muted: #a8a8a8;
+    --line: #3a3a3a;
+    --soft: #1d1d1d;
+    --focus: #f2f2f2;
+    --noun: #6aa9f4;
+    --adj: #f58a5c;
+    --adv: #3fc791;
+    --verb: #f2f2f2;
+    --tint: 22%;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
