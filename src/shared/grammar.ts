@@ -250,7 +250,7 @@ export const LINK_TYPES = [
     code: 'pair',
     label: '組になる語',
     example: 'The box was so heavy that I couldn’t lift it.',
-    how: 'so と that を結ぶ。too と to、not only と but also も同じ',
+    how: 'so と that を結ぶ。too と to、enough と to、not only と but also、the + 比較級どうし、no sooner と than も同じ',
   },
 ] as const
 

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-plugin'
 import { defineConfig, type Plugin } from 'vitest/config'
 
@@ -5,8 +6,8 @@ import { defineConfig, type Plugin } from 'vitest/config'
 const text: Plugin = {
   name: 'text',
   enforce: 'pre',
-  transform: (code, id) =>
-    id.endsWith('.txt') ? `export default ${JSON.stringify(code)}` : undefined,
+  load: (id) =>
+    id.endsWith('.txt') ? `export default ${JSON.stringify(readFileSync(id, 'utf8'))}` : undefined,
 }
 
 export default defineConfig({
@@ -14,7 +15,7 @@ export default defineConfig({
     projects: [
       {
         plugins: [text],
-        test: { name: 'shared', include: ['test/shared/**/*.test.ts'], environment: 'node' },
+        test: { name: 'unit', include: ['test/{shared,client}/**/*.test.ts'], environment: 'node' },
       },
       {
         plugins: [

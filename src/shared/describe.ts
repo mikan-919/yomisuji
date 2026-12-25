@@ -1,5 +1,13 @@
 /** 解析結果を日本語で言い表す。用語はすべて grammar.ts の表から取る */
-import { easyWords, isPassive, kindOf, type PatternNo, roleOf, sentencePattern } from './grammar'
+import {
+  easyWords,
+  isPassive,
+  kindOf,
+  type PatternNo,
+  type Pos,
+  roleOf,
+  sentencePattern,
+} from './grammar'
 import { ancestorsOf, childrenOf, headOf, isCoordinated, primesOf, wordIndexes } from './tree'
 import type { Bracket, Link, Reading, Token, Word } from './types'
 
@@ -25,15 +33,15 @@ export const roleMark = (reading: Reading, b: Bracket): string =>
 const hasMark = (b: Bracket): boolean =>
   b.role !== 'つなぎ' && b.role !== '同格' && b.role !== '挿入'
 
-/** 種類。1 語だけの括弧では品詞を使う */
-export function kindLabel(tokens: readonly Token[], reading: Reading, b: Bracket): string {
+/** 1 語だけの括弧なら、その語の品詞。まだ届いていなければ undefined */
+function onlyPos(tokens: readonly Token[], reading: Reading, b: Bracket): Pos | null | undefined {
   const words = wordIndexes(tokens, b.from, b.to)
-  if (words.length === 1) {
-    const pos = reading.words.find((w) => w.i === words[0])?.pos
-    if (pos) return pos
-  }
-  return b.kind
+  return words.length === 1 ? reading.words.find((w) => w.i === words[0])?.pos : null
 }
+
+/** 種類。1 語だけの括弧では品詞を使う */
+export const kindLabel = (tokens: readonly Token[], reading: Reading, b: Bracket): string =>
+  onlyPos(tokens, reading, b) ?? b.kind
 
 /** 括弧の下に出す札。main は太字、sub は灰色の 2 行目 */
 export function bracketLabel(
@@ -42,7 +50,9 @@ export function bracketLabel(
   b: Bracket,
 ): { main: string; sub: string | null } {
   const mark = roleMark(reading, b)
-  const kind = kindLabel(tokens, reading, b)
+  // 品詞が届くまでは役割だけを出す。長い種類の名前を出すと、届いたときに語が横に動く
+  const waiting = mark !== '' && onlyPos(tokens, reading, b) === undefined
+  const kind = waiting ? mark : kindLabel(tokens, reading, b)
   const sense = b.func === '副詞的' && b.sense ? `(${b.sense})` : ''
   const main = mark === kind ? kind : [mark, `${kind}${sense}`].filter((s) => s !== '').join(' ')
   if (b.role === 'V') return { main, sub: b.sense }
@@ -184,13 +194,31 @@ export function wordSentence(tokens: readonly Token[], reading: Reading, w: Word
     .map(([a, b]) => textOf(tokens, a, b))
   if (pair.length > 0) out.push(`${pair.join('、')} と組になる。`)
   const around = innermostAt(reading, w.i)
-  if (around && wordIndexes(tokens, around.from, around.to).length > 1) {
-    const head = headOf(tokens, reading.brackets, around) === w.i
-    const mark = roleMark(reading, around)
-    const name = mark === '' || mark === around.kind ? around.kind : join(mark, 'の') + around.kind
-    out.push(`${name}「${textOf(tokens, around.from, around.to)}」の${head ? '中心' : '中'}の語。`)
-  }
+  if (around && wordIndexes(tokens, around.from, around.to).length > 1)
+    out.push(placeInBracket(tokens, reading, w, around))
   return out.join('')
+}
+
+/** 括弧の中での語の位置。「O の名詞句「the town」の中心の語。」「without の目的語。」 */
+function placeInBracket(
+  tokens: readonly Token[],
+  reading: Reading,
+  w: Word,
+  around: Bracket,
+): string {
+  const mark = roleMark(reading, around)
+  const kind = mark === '' || mark === around.kind ? around.kind : join(mark, 'の') + around.kind
+  const name = `${kind}「${textOf(tokens, around.from, around.to)}」`
+  if (around.kind === 'つなぎ') return `${name}の語。`
+  const head = headOf(tokens, reading.brackets, around) === w.i
+  if (around.kind === '前置詞句') {
+    if (w.pos === '前置詞') return `${name}を作る語。`
+    const before = reading.words
+      .filter((x) => x.pos === '前置詞' && around.from <= x.i && x.i < w.i)
+      .map((x) => tokens[x.i]?.text)
+    if (head && before.length > 0) return `前置詞 ${before.join(' ')} の目的語。`
+  }
+  return `${name}の${head ? '中心' : '中'}の語。`
 }
 
 /** 語を含む、いちばん内側の括弧 */

@@ -1,57 +1,53 @@
 /**
  * 採点用の正解を扱う道具。
  *
- *   bun scripts/gold.ts rules             正解を作る人に渡す規則を出す
- *   bun scripts/gold.ts check <ファイル>   正解が形と検査を満たすかを調べる
+ *   bun scripts/gold.ts rules          正解を作る人に渡す規則を出す
+ *   bun scripts/gold.ts diff <A> <B>   2 つの正解の食い違いを並べる
  */
 import { readFileSync } from 'node:fs'
 import { ANNOTATION_GUIDE } from '../src/server/prompt'
-import { checkAnalysis } from '../src/shared/check'
 import { type Entry, readCorpus } from '../src/shared/corpus'
-import { joinTokens, tokenize } from '../src/shared/tokenize'
-import type { Issue } from '../src/shared/types'
+import { differences } from './compare'
 
-/** 採点用の文。番号と英文 */
-export const sentences = (): Map<string, string> =>
-  new Map(
-    readFileSync('data/gold/sentences.tsv', 'utf8')
-      .trim()
-      .split('\n')
-      .map((line) => line.split('\t') as [string, string]),
-  )
+const read = (file: string): Entry[] => readCorpus(readFileSync(file, 'utf8'))
 
-/** 正解には語の意味を書かないので、意味がないことは数えない */
-export function goldIssues(e: Entry): Issue[] {
-  const { tokens, readings, why } = e
-  const found = checkAnalysis({ version: '', tokens, readings, why })
-  return [...e.issues, ...found.filter((i) => !i.message.endsWith('に意味がない'))]
-}
+/** 採点用の 150 文 */
+export const gold = (): Entry[] => [
+  ...read('data/gold/patterns.txt'),
+  ...read('data/gold/others.txt'),
+]
 
-function check(file: string): boolean {
-  const all = sentences()
-  const entries = readCorpus(readFileSync(file, 'utf8'))
-  let bad = 0
-  const report = (id: string, message: string) => {
-    bad++
-    console.log(`${id}: ${message}`)
+/** 食い違った文だけを、違うところと並べて出す */
+function diff(fileA: string, fileB: string) {
+  const other = new Map(read(fileB).map((e) => [e.id, e]))
+  const counts = new Map<string, number>()
+  const count = (what: string) => counts.set(what, (counts.get(what) ?? 0) + 1)
+  let same = 0
+  for (const a of read(fileA)) {
+    const b = other.get(a.id)
+    if (!b) continue
+    const lines: string[] = []
+    if (a.readings.length !== b.readings.length) {
+      lines.push(`読みの数: ${a.readings.length} | ${b.readings.length}`)
+      count('読みの数')
+    }
+    a.readings.forEach((r, n) => {
+      const against = b.readings[n]
+      if (!against) return
+      for (const d of differences(a.tokens, r, against)) {
+        lines.push(`${n > 0 ? '(読み 2) ' : ''}${d.what} [${d.where}] ${d.left} | ${d.right}`)
+        count(d.what)
+      }
+    })
+    if (lines.length === 0) same++
+    else console.log(`\n${a.id} ${a.sentence}\n${lines.map((l) => `  ${l}`).join('\n')}`)
   }
-  for (const e of entries) {
-    const sentence = all.get(e.id)
-    if (sentence === undefined) report(e.id, '採点用の文にない番号')
-    else if (joinTokens(tokenize(sentence)) !== joinTokens(e.tokens))
-      report(e.id, `英文が違う: ${e.sentence}`)
-    for (const i of goldIssues(e)) report(e.id, `検査 ${i.check}: ${i.message}`)
-    if (e.readings.length > 1 && !e.why) report(e.id, '読みが 2 つあるのに、理由(? の行)がない')
-  }
-  const missing = [...all.keys()].filter((id) => !entries.some((e) => e.id === id))
-  console.log(`${entries.length} 文、問題 ${bad} 件、まだない文 ${missing.length} 件`)
-  if (missing.length > 0 && missing.length < 40) console.log(`まだない: ${missing.join(' ')}`)
-  return bad === 0 && missing.length === 0
+  console.log(`\n同じ ${same} 文。違い: ${[...counts].map(([k, v]) => `${k} ${v}`).join('、')}`)
 }
 
 if (import.meta.main) {
-  const [command, file = ''] = process.argv.slice(2)
+  const [command, a = '', b = ''] = process.argv.slice(2)
   if (command === 'rules') console.log(ANNOTATION_GUIDE)
-  else if (command === 'check') process.exitCode = check(file) ? 0 : 1
-  else console.log('使い方: bun scripts/gold.ts rules | check <ファイル>')
+  else if (command === 'diff') diff(a, b)
+  else console.log('使い方: bun scripts/gold.ts rules | diff <A> <B>')
 }

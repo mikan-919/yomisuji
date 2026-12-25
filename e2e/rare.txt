@@ -1,0 +1,49 @@
+図の形を確かめるための、めったにない文。書き方は data/patterns.txt と同じ。
+
+## triple
+You shouldn’t’ve done that.
+
+S:NP[You] V:3:助動詞つき[should n’t ’ve done] O:NP[that].
+You pron あなたは
+should aux 〜べき
+n’t adv ではなかった
+’ve aux 〜した
+done ved する
+that pron それを
+
+## left
+They don’t just read but also write.
+
+S:NP[They] V:1:現在[V[do#pair n’t just read] J[but also#pair] V[write]].
+They pron 彼らは
+do aux 〜し
+n’t adv ないで
+just adv 〜だけ
+read v 読む
+but conj むしろ
+also adv 〜も
+write v 書く
+
+## whole
+The old man in the black coat and the young woman with a red umbrella, both tired, went home.
+
+S:NP[NP[The old man PP>man[in the black coat]] J[and] NP[the young woman PP>woman[with a red umbrella]]], ADJP>man[both tired], V:1:過去[went] M:ADVP:場所>went[home].
+The art その
+old adj 年をとった >man
+man n 男性
+in prep 〜を着た
+the art その
+black adj 黒い >coat
+coat n コート
+and conj と
+the art その
+young adj 若い >woman
+woman n 女性
+with prep 〜を持った
+a art 1本の
+red adj 赤い >umbrella
+umbrella n かさ
+both pron 2人とも
+tired adj 疲れた >both
+went v 行った
+home adv 家へ

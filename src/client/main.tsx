@@ -1,19 +1,15 @@
-import { StrictMode, useState } from 'react'
+import { type ReactNode, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import './theme.css'
+import './app.css'
+import { App } from './App'
+import { restore } from './restore'
 
-function App() {
-  const [n, setN] = useState(0)
-  return (
-    <button type="button" onClick={() => setN(n + 1)}>
-      {n}
-    </button>
-  )
+async function page(): Promise<ReactNode> {
+  if (location.pathname !== '/guide') return <App initial={await restore()} />
+  const { Guide } = await import('./Guide')
+  return <Guide />
 }
 
 const root = document.getElementById('root')
-if (root)
-  createRoot(root).render(
-    <StrictMode>
-      <App />
-    </StrictMode>,
-  )
+if (root) createRoot(root).render(<StrictMode>{await page()}</StrictMode>)

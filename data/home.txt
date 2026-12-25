@@ -1,0 +1,36 @@
+最初の画面に出す例文。P01 は patterns.txt にある。
+
+## telescope
+I saw the man with a telescope.
+
+? with a telescope は、saw(見た手段)にも the man(持ち物)にもかかる
+S:NP[I] V:3:過去[saw] O:NP[the man] M:PP:手段>saw[with a telescope].
+I pron 私は
+saw v 見た
+the art その
+man n 男の人を
+with prep 〜を使って
+a art 1つの
+telescope n 望遠鏡
+=
+S:NP[I] V:3:過去[saw] O:NP[the man PP>man[with a telescope]].
+with prep 〜を持った
+
+## reading
+My hobby is reading.
+
+S:NP[My hobby] V:2:現在[is] C:GER[reading].
+My pron 私の
+hobby n 趣味は
+is v 〜だ
+reading ger 読むこと
+
+## secretary
+I made her my secretary.
+
+S:NP[I] V:5:過去[made] O:NP[her] C:NP[my secretary].
+I pron 私は
+made v 〜にした
+her pron 彼女を
+my pron 私の
+secretary n 秘書

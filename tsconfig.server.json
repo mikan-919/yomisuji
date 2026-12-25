@@ -4,5 +4,5 @@
     "lib": ["ES2023"],
     "types": ["@cloudflare/vitest-plugin/types"]
   },
-  "include": ["src/server", "src/shared", "test/server", "worker-configuration.d.ts"]
+  "include": ["src/server", "dev", "src/shared", "test/server", "worker-configuration.d.ts"]
 }

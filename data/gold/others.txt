@@ -1,0 +1,425 @@
+典型構文のほかの正解。5 つの文型、前置詞句、長い文、-ing の見分け、読みが分かれる文。
+作り方は patterns.txt と同じ。採点にだけ使うので、語の意味は付けていない。
+
+## S1-1
+The baby is sleeping in the next room.
+
+S:NP[The baby] V:1:現在進行[is sleeping] M:PP:場所>sleeping[in the next room].
+
+## S1-2
+A strange thing happened to me last night.
+
+S:NP[A strange thing] V:1:過去[happened] M:PP:相手>happened[to me] M:NP:時>happened[last night].
+
+## S1-3
+There are many temples in this city.
+
+M:ADVP:場所>are[There] V:1:現在[are] S:NP[many temples] M:PP:場所>are[in this city].
+
+## S1-4
+Suddenly the old man stopped and looked back.
+
+M:ADVP:様態>stopped[Suddenly] S:NP[the old man] V:1:過去[V[stopped] J[and] V[looked back]].
+
+## S2-1
+The milk went bad.
+
+S:NP[The milk] V:2:過去[went] C:ADJP[bad].
+
+## S2-2
+His explanation sounds reasonable.
+
+S:NP[His explanation] V:2:現在[sounds] C:ADJP[reasonable].
+
+## S2-3
+My father became a teacher at the age of forty.
+
+S:NP[My father] V:2:過去[became] C:NP[a teacher] M:PP:時>became[at the age PP>age[of forty]].
+
+## S2-4
+The leaves turned red and yellow.
+
+S:NP[The leaves] V:2:過去[turned] C:ADJP[ADJP[red] J[and] ADJP[yellow]].
+
+## S3-1
+Tom broke his leg during the game.
+
+S:NP[Tom] V:3:過去[broke] O:NP[his leg] M:PP:時>broke[during the game].
+
+## S3-2
+I don’t remember her name.
+
+S:NP[I] V:3:現在[don’t remember] O:NP[her name].
+
+## S3-3
+We discussed the plan for an hour.
+
+S:NP[We] V:3:過去[discussed] O:NP[the plan] M:PP:時>discussed[for an hour].
+
+## S3-4
+Have you ever eaten sushi?
+
+V#verb[Have] S:NP[you] V:3:現在完了#verb[ever eaten] O:NP[sushi]?
+
+## S4-1
+My grandmother told us an interesting story.
+
+S:NP[My grandmother] V:4:過去[told] O:NP[us] O:NP[an interesting story].
+
+## S4-2
+Could you lend me your umbrella?
+
+V#verb[Could] S:NP[you] V:4:助動詞つき#verb[lend] O:NP[me] O:NP[your umbrella]?
+
+## S4-3
+He was offered a better job.
+
+S:NP[He] V:4:過去・受動態[was offered] O:NP[a better job].
+
+## S4-4
+She bought her son a new bicycle.
+
+S:NP[She] V:4:過去[bought] O:NP[her son] O:NP[a new bicycle].
+
+## S5-1
+We named our dog Max.
+
+S:NP[We] V:5:過去[named] O:NP[our dog] C:NP[Max].
+
+## S5-2
+The jury found him guilty.
+
+S:NP[The jury] V:5:過去[found] O:NP[him] C:ADJP[guilty].
+
+## S5-3
+He was elected president of the club.
+
+S:NP[He] V:5:過去・受動態[was elected] C:NP[president PP>president[of the club]].
+
+## S5-4
+Please keep the door open.
+
+INS:ADVP[Please] V:5:命令[keep] O:NP[the door] C:ADJP[open].
+
+## PP-01
+The picture on the wall was painted by my aunt.
+
+S:NP[The picture PP>picture[on the wall]] V:3:過去・受動態[was painted] M:PP:動作主>painted[by my aunt].
+
+## PP-02
+She put the keys on the table.
+
+S:NP[She] V:3:過去[put] O:NP[the keys] M:PP:場所>put[on the table].
+
+## PP-03
+The man at the door wants to see you.
+
+S:NP[The man PP>man[at the door]] V:3:現在[wants] O:INF[V:3[to see] O:NP[you]].
+
+## PP-04
+He waited at the door for an hour.
+
+S:NP[He] V:1:過去[waited] M:PP:場所>waited[at the door] M:PP:時>waited[for an hour].
+
+## PP-05
+I received a letter from an old friend.
+
+? from an old friend は、a letter(差出人)にも received(受け取った相手)にもかかる
+S:NP[I] V:3:過去[received] O:NP[a letter PP>letter[from an old friend]].
+=
+S:NP[I] V:3:過去[received] O:NP[a letter] M:PP:相手>received[from an old friend].
+
+## PP-06
+We walked from the station to the museum.
+
+S:NP[We] V:1:過去[walked] M:PP:場所>walked[from the station] M:PP:場所>walked[to the museum].
+
+## PP-07
+She is in the garden.
+
+S:NP[She] V:1:現在[is] M:PP:場所>is[in the garden].
+
+## PP-08
+The machine is out of order.
+
+S:NP[The machine] V:2:現在[is] C:PP[out of order].
+
+## PP-09
+The price of oil has risen sharply.
+
+S:NP[The price PP>price[of oil]] V:1:現在完了[has risen] M:ADVP:様態>risen[sharply].
+
+## PP-10
+He is proud of his daughter.
+
+S:NP[He] V:2:現在[is] C:ADJP[proud] M:PP:対象>proud[of his daughter].
+
+## PP-11
+The train for Nagoya leaves at nine.
+
+S:NP[The train PP>train[for Nagoya]] V:1:現在[leaves] M:PP:時>leaves[at nine].
+
+## PP-12
+I’m interested in the history of this town.
+
+S:NP[I] V:2:現在[’m] C:ADJP[interested] M:PP:対象>interested[in the history PP>history[of this town]].
+
+## PP-13
+This book is of great importance.
+
+S:NP[This book] V:2:現在[is] C:PP[of great importance].
+
+## PP-14
+The children in the pool were shouting with joy.
+
+S:NP[The children PP>children[in the pool]] V:1:過去進行[were shouting] M:PP:原因>shouting[with joy].
+
+## PP-15
+She solved the problem with ease.
+
+S:NP[She] V:3:過去[solved] O:NP[the problem] M:PP:様態>solved[with ease].
+
+## PP-16
+They live in a small house near the sea.
+
+S:NP[They] V:1:現在[live] M:PP:場所>live[in a small house PP>house[near the sea]].
+
+## PP-17
+The girl with long hair is my cousin.
+
+S:NP[The girl PP>girl[with long hair]] V:2:現在[is] C:NP[my cousin].
+
+## PP-18
+He cut the bread with a knife.
+
+S:NP[He] V:3:過去[cut] O:NP[the bread] M:PP:手段>cut[with a knife].
+
+## PP-19
+To my surprise, the door was unlocked.
+
+M:PP:判断>main[To my surprise], S:NP[the door] V:2:過去[was] C:ADJP[unlocked].
+
+## PP-20
+The difference between the two words is clear from the context.
+
+S:NP[The difference PP>difference[between the two words]] V:2:現在[is] C:ADJP[clear] M:PP:理由>clear[from the context].
+
+## LONG-01
+When the old library in the center of the town was finally closed last spring, many residents who had used it since childhood gathered outside to say goodbye to it.
+
+M:ADVCL:時[J[When] S:NP[the old library PP>library[in the center PP>center[of the town]]] V:3:過去・受動態[was finally closed] M:NP:時>closed[last spring]], S:NP[many residents ADJCL[S:NP[who] V:3:過去完了[had used] O:NP[it] M:PP:時>used[since childhood]]] V:1:過去[gathered] M:ADVP:場所>gathered[outside] M:INF:目的>gathered[V:3[to say] O:NP[goodbye] M:PP:対象>say[to it]].
+
+## LONG-02
+Scientists have found that people who sleep less than six hours a night are more likely to gain weight than those who sleep for seven or eight hours.
+
+S:NP[Scientists] V:3:現在完了[have found] O:NCL[J[that] S:NP[people ADJCL[S:NP[who] V:1:現在[sleep] M:NP:時>sleep[less than six hours NP>hours[a night]]]] V:2:現在[are] C:ADJP[more likely] M:INF:対象>likely[V:3[to gain] O:NP[weight]] M:PP:比較>likely[than those ADJCL[S:NP[who] V:1:現在[sleep] M:PP:時>sleep[for seven or eight hours]]]].
+
+## LONG-03
+Although the weather forecast had warned of heavy rain, the organizers decided to hold the festival as planned because thousands of visitors had already arrived in the city.
+
+M:ADVCL:譲歩[J[Although] S:NP[the weather forecast] V:1:過去完了[had warned] M:PP:対象>warned[of heavy rain]], S:NP[the organizers] V:3:過去[decided] O:INF[V:3[to hold] O:NP[the festival] M:ADVCL:様態>hold[J[as] V:3:受動態[planned]]] M:ADVCL:理由[J[because] S:NP[thousands of visitors] V:1:過去完了[had already arrived] M:PP:場所>arrived[in the city]].
+
+## LONG-04
+The teacher asked the students to write down three things that they had learned during the trip and to explain why each of them was important.
+
+S:NP[The teacher] V:5:過去[asked] O:NP[the students] C:INF[INF[V:3[to write down] O:NP[three things ADJCL[O:NP[that] S:NP[they] V:3:過去完了[had learned] M:PP:時>learned[during the trip]]]] J[and] INF[V:3[to explain] O:NCL[M:ADVP:理由>was[why] S:NP[each PP>each[of them]] V:2:過去[was] C:ADJP[important]]]].
+
+## LONG-05
+If more people used public transportation instead of driving their own cars, the air in large cities would become cleaner and the streets would be safer for children.
+
+M:ADVCL:条件[J[If] S:NP[more people] V:3:仮定法過去[used] O:NP[public transportation] M:PP:付帯状況>used[instead of GER[V:3[driving] O:NP[their own cars]]]], MAIN[S:NP[the air PP>air[in large cities]] V:2:仮定法過去[would become] C:ADJP[cleaner]] J[and] MAIN[S:NP[the streets] V:2:仮定法過去[would be] C:ADJP[safer] M:PP:対象>safer[for children]].
+P15 If..children もっと多くの人が公共交通機関を使えば、空気はきれいに、通りは安全になるだろうに
+
+## LONG-06
+Having lived in three different countries before the age of fifteen, she knew how hard it was to make friends in a place where nobody spoke her language.
+
+M:PCON:理由[V:1:完了[Having lived] M:PP:場所>lived[in three different countries] M:PP:時>lived[before the age PP>age[of fifteen]]], S:NP[she] V:3:過去[knew] O:NCL[C:ADJP[how hard] S:NP#it[it] V:2:過去[was] S:INF#it[V:3[to make] O:NP[friends] M:PP:場所>make[in a place ADJCL[M:ADVP:場所>spoke[where] S:NP[nobody] V:3:過去[spoke] O:NP[her language]]]]].
+P02 Having..fifteen 15歳までに3つの国で暮らしたことがあったので(理由)
+P04 it..language 自分の言葉を誰も話さない所で友達を作るのは(どれほど難しいか)
+
+## LONG-07
+The doctor told my grandfather that he should stop smoking immediately, but he kept buying cigarettes in secret until my grandmother found them hidden behind the refrigerator.
+
+MAIN[S:NP[The doctor] V:4:過去[told] O:NP[my grandfather] O:NCL[J[that] S:NP[he] V:3:助動詞つき[should stop] O:GER[smoking] M:ADVP:時>stop[immediately]]], J[but] MAIN[S:NP[he] V:2:過去[kept] C:PART[V:3[buying] O:NP[cigarettes] M:PP:様態>buying[in secret]] M:ADVCL:時[J[until] S:NP[my grandmother] V:5:過去[found] O:NP[them] C:PART[V:3:受動態[hidden] M:PP:場所>hidden[behind the refrigerator]]]].
+
+## LONG-08
+What surprised us most was not the size of the stadium but the way the fans of both teams sang together even after the game was over.
+
+S:NCL[S:NP[What] V:3:過去[surprised] O:NP[us] M:ADVP:程度>surprised[most]] V:2:過去[was] C:NP[J#pair[not] NP[the size PP>size[of the stadium]] J#pair[but] NP[the way ADJCL[S:NP[the fans PP>fans[of both teams]] V:1:過去[sang] M:ADVP:様態>sang[together] M:ADVP:限定>after[even] M:ADVCL:時>sang[J[after] S:NP[the game] V:2:過去[was] C:ADJP[over]]]]].
+P13 not..over 競技場の大きさではなく、両チームのファンが一緒に歌ったその様子
+
+## LONG-09
+The small company, which was founded by two brothers in a garage thirty years ago, now sells its products in more than fifty countries around the world.
+
+S:NP[The small company, ADJCL[S:NP[which] V:3:過去・受動態[was founded] M:PP:動作主>founded[by two brothers] M:PP:場所>founded[in a garage] M:ADVP:時>founded[thirty years ago]]], M:ADVP:時>sells[now] V:3:現在[sells] O:NP[its products] M:PP:場所>sells[in more than fifty countries PP>countries[around the world]].
+P18 which..ago 30年前に2人の兄弟がガレージで創業したのだが
+
+## LONG-10
+One of the reasons why young people leave this village is that there are few jobs that allow them to use the skills they learned at college.
+
+S:NP[One PP>One[of the reasons ADJCL[M:ADVP:理由>leave[why] S:NP[young people] V:3:現在[leave] O:NP[this village]]]] V:2:現在[is] C:NCL[J[that] M:ADVP:場所>are[there] V:1:現在[are] S:NP[few jobs ADJCL[S:NP[that] V:5:現在[allow] O:NP[them] C:INF[V:3[to use] O:NP[the skills ADJCL[S:NP[they] V:3:過去@skills[learned] M:PP:場所>learned[at college]]]]]]].
+P24 jobs..college その仕事のおかげで、大学で学んだ技能を使える(ような仕事)
+
+## LONG-11
+It is often said that children who are read to by their parents every night develop a larger vocabulary and do better at school than other children.
+
+S:NP#it[It] V:3:現在・受動態[is often said] S:NCL#it[J[that] S:NP[children ADJCL[S:NP[who] V:3:現在・受動態[are read to] M:PP:動作主>read[by their parents] M:NP:頻度>read[every night]]] V:3:現在[develop] O:NP[a larger vocabulary] J[and] V:1:現在[do] M:ADVP:様態>do[better] M:PP:場所>do[at school] M:PP:比較>larger[than other children]].
+P04 It..children 毎晩親に読み聞かせてもらう子どものほうが語彙も成績も伸びると、よく言われる
+
+## LONG-12
+The police officer standing at the corner told us that the road to the airport had been closed because a truck carrying fruit had turned over.
+
+S:NP[The police officer PART[V:1[standing] M:PP:場所>standing[at the corner]]] V:4:過去[told] O:NP[us] O:NCL[J[that] S:NP[the road PP>road[to the airport]] V:3:過去完了・受動態[had been closed] M:ADVCL:理由>closed[J[because] S:NP[a truck PART[V:3[carrying] O:NP[fruit]]] V:1:過去完了[had turned over]]].
+
+## LONG-13
+After checking every room in the house twice, the detective sat down on the stairs, opened his notebook, and began to draw a map of the garden.
+
+M:PP:時>sat[After GER[V:3[checking] O:NP[every room PP>room[in the house]] M:ADVP:頻度>checking[twice]]], S:NP[the detective] V:1:過去[sat down] M:PP:場所>sat[on the stairs], V:3:過去[opened] O:NP[his notebook], J[and] V:3:過去[began] O:INF[V:3[to draw] O:NP[a map PP>map[of the garden]]].
+
+## LONG-14
+Many of the plants that we use as medicine today were first discovered by people living deep in the forest, who passed their knowledge on to their children.
+
+S:NP[Many PP>Many[of the plants ADJCL[O:NP[that] S:NP[we] V:3:現在[use] M:PP:様態>use[as medicine] M:ADVP:時>use[today]]]] V:3:過去・受動態[were first discovered] M:PP:動作主>discovered[by people PART[V:1[living] M:ADVP:程度>in[deep] M:PP:場所>living[in the forest]], ADJCL[S:NP[who] V:3:過去#verb[passed] O:NP[their knowledge] V#verb[on] M:PP:相手>passed[to their children]]].
+P18 who..children そしてその人たちは知識を子どもたちに伝えた
+
+## LONG-15
+Because the last bus had already left when the concert ended, we decided to walk home in the rain, singing the songs we had just heard.
+
+M:ADVCL:理由[J[Because] S:NP[the last bus] V:1:過去完了[had already left] M:ADVCL:時>left[J[when] S:NP[the concert] V:1:過去[ended]]], S:NP[we] V:3:過去[decided] O:INF[V:1[to walk] M:ADVP:場所>walk[home] M:PP:付帯状況>walk[in the rain], M:PCON:付帯状況>walk[V:3[singing] O:NP[the songs ADJCL[S:NP[we] V:3:過去完了@songs[had just heard]]]]].
+
+## LONG-16
+The report shows that the number of people who work from home has doubled in the last ten years and that most of them are satisfied with their lives.
+
+S:NP[The report] V:3:現在[shows] O:NCL[NCL[J[that] S:NP[the number PP>number[of people ADJCL[S:NP[who] V:1:現在[work] M:PP:場所>work[from home]]]] V:1:現在完了[has doubled] M:PP:時>doubled[in the last ten years]] J[and] NCL[J[that] S:NP[most PP>most[of them]] V:2:現在[are] C:ADJP[satisfied] M:PP:対象>satisfied[with their lives]]].
+
+## LONG-17
+My brother, who had never cooked anything in his life, surprised the whole family by making a three-course dinner for our parents on their wedding anniversary.
+
+S:NP[My brother, ADJCL[S:NP[who] V:3:過去完了[had never cooked] O:NP[anything] M:PP:時>cooked[in his life]]], V:3:過去[surprised] O:NP[the whole family] M:PP:手段>surprised[by GER[V:3[making] O:NP[a three-course dinner] M:PP:相手>making[for our parents] M:PP:時>making[on their wedding anniversary]]].
+P18 who..life それまで一度も料理をしたことがなかったのだが
+
+## LONG-18
+We should remember that the food we throw away every day could feed a great number of people who go to bed hungry in other parts of the world.
+
+S:NP[We] V:3:助動詞つき[should remember] O:NCL[J[that] S:NP[the food ADJCL[S:NP[we] V:3:現在@food[throw away] M:NP:頻度>throw[every day]]] V:3:助動詞つき[could feed] O:NP[a great number of people ADJCL[S:NP[who] V:2:現在[go] M:PP:場所>go[to bed] C:ADJP[hungry] M:PP:場所>go[in other parts PP>parts[of the world]]]]].
+
+## LONG-19
+Whether the new rule will actually reduce the number of accidents depends on how strictly it is followed by drivers who are used to ignoring the old one.
+
+S:NCL[J[Whether] S:NP[the new rule] V:3:未来[will actually reduce] O:NP[the number PP>number[of accidents]]] V:1:現在[depends] M:PP:対象>depends[on NCL[M:ADVP:様態>followed[how strictly] S:NP[it] V:3:現在・受動態[is followed] M:PP:動作主>followed[by drivers ADJCL[S:NP[who] V:2:現在[are] C:ADJP[used] M:PP:対象>used[to GER[V:3[ignoring] O:NP[the old one]]]]]]].
+
+## LONG-20
+“I never thought that I would live to see the day when people could talk to their phones and get an answer,” my grandmother said with a smile.
+
+“O:NCL[S:NP[I] M:ADVP:頻度>thought[never] V:3:過去[thought] O:NCL[J[that] S:NP[I] V:1:助動詞つき[would live] M:INF:結果>live[V:3[to see] O:NP[the day ADJCL[M:ADVP:時>talk[when] S:NP[people] V:1:助動詞つき[could talk] M:PP:対象>talk[to their phones] J[and] V:3:助動詞つき[get] O:NP[an answer]]]]]],” S:NP[my grandmother] V:3:過去[said] M:PP:付帯状況>said[with a smile].
+
+## ING-01
+Swimming in the sea is fun.
+
+S:GER[V:1[Swimming] M:PP:場所>Swimming[in the sea]] V:2:現在[is] C:NP[fun].
+
+## ING-02
+The girl swimming in the pool is my sister.
+
+S:NP[The girl PART[V:1[swimming] M:PP:場所>swimming[in the pool]]] V:2:現在[is] C:NP[my sister].
+
+## ING-03
+She is good at playing the piano.
+
+S:NP[She] V:2:現在[is] C:ADJP[good] M:PP:対象>good[at GER[V:3[playing] O:NP[the piano]]].
+
+## ING-04
+Do you know the man standing by the gate?
+
+V#verb[Do] S:NP[you] V:3:現在#verb[know] O:NP[the man PART[V:1[standing] M:PP:場所>standing[by the gate]]]?
+
+## ING-05
+Feeling tired, I went to bed early.
+
+M:PCON:理由[V:2[Feeling] C:ADJP[tired]], S:NP[I] V:1:過去[went] M:PP:場所>went[to bed] M:ADVP:時>went[early].
+P02 Feeling..tired 疲れを感じたので(理由)
+
+## ING-06
+His job is selling cars.
+
+S:NP[His job] V:2:現在[is] C:GER[V:3[selling] O:NP[cars]].
+
+## ING-07
+He is selling his car.
+
+S:NP[He] V:3:現在進行[is selling] O:NP[his car].
+
+## ING-08
+I remember meeting him somewhere.
+
+S:NP[I] V:3:現在[remember] O:GER[V:3[meeting] O:NP[him] M:ADVP:場所>meeting[somewhere]].
+
+## ING-09
+The sleeping baby looked happy.
+
+S:NP[The sleeping baby] V:2:過去[looked] C:ADJP[happy].
+
+## ING-10
+Not wanting to wake anyone, she closed the door quietly.
+
+M:PCON:理由[V:3[Not wanting] O:INF[V:3[to wake] O:NP[anyone]]], S:NP[she] V:3:過去[closed] O:NP[the door] M:ADVP:様態>closed[quietly].
+P02 Not..anyone 誰も起こしたくなかったので(理由)
+
+## ING-11
+We enjoyed watching the birds building their nest.
+
+S:NP[We] V:3:過去[enjoyed] O:GER[V:5[watching] O:NP[the birds] C:PART[V:3[building] O:NP[their nest]]].
+P19 watching..nest 鳥が巣を作っているのを見ること
+
+## ING-12
+The machine used for making paper broke down.
+
+S:NP[The machine PART[V:3:受動態[used] M:PP:目的>used[for GER[V:3[making] O:NP[paper]]]]] V:1:過去[broke down].
+
+## AMB-1
+Visiting relatives can be boring.
+
+? Visiting relatives は、「親戚を訪ねること」(動名詞と O)とも「訪ねてくる親戚」(分詞と名詞)とも読める
+S:GER[V:3[Visiting] O:NP[relatives]] V:2:助動詞つき[can be] C:ADJP[boring].
+=
+S:NP[Visiting relatives] V:2:助動詞つき[can be] C:ADJP[boring].
+
+## AMB-2
+She hit the boy with the umbrella.
+
+? with the umbrella は、hit(たたいた手段)にも the boy(持ち物)にもかかる
+S:NP[She] V:3:過去[hit] O:NP[the boy] M:PP:手段>hit[with the umbrella].
+=
+S:NP[She] V:3:過去[hit] O:NP[the boy PP>boy[with the umbrella]].
+
+## AMB-3
+The children ate the cake in the kitchen.
+
+? in the kitchen は、ate(食べた場所)にも the cake(ケーキがあった場所)にもかかる
+S:NP[The children] V:3:過去[ate] O:NP[the cake] M:PP:場所>ate[in the kitchen].
+=
+S:NP[The children] V:3:過去[ate] O:NP[the cake PP>cake[in the kitchen]].
+
+## AMB-4
+They are flying planes.
+
+? are flying を現在進行形(飛行機を飛ばしている)と読むか、flying planes を C(飛んでいる飛行機)と読むかで分かれる
+S:NP[They] V:3:現在進行[are flying] O:NP[planes].
+=
+S:NP[They] V:2:現在[are] C:NP[flying planes].
+
+## AMB-5
+I met the teacher of the boy who was standing there.
+
+? who was standing there は、the boy(立っていたのは男の子)にも the teacher(立っていたのは先生)にもかかる
+S:NP[I] V:3:過去[met] O:NP[the teacher PP>teacher[of the boy ADJCL>boy[S:NP[who] V:1:過去進行[was standing] M:ADVP:場所>standing[there]]]].
+=
+S:NP[I] V:3:過去[met] O:NP[the teacher PP>teacher[of the boy] ADJCL>teacher[S:NP[who] V:1:過去進行[was standing] M:ADVP:場所>standing[there]]].
+
+## AMB-6
+He found her an honest lawyer.
+
+? 「彼女に正直な弁護士を見つけてあげた」(第 4 文型)とも「彼女が正直な弁護士だとわかった」(第 5 文型)とも読める
+S:NP[He] V:4:過去[found] O:NP[her] O:NP[an honest lawyer].
+=
+S:NP[He] V:5:過去[found] O:NP[her] C:NP[an honest lawyer].

@@ -15,11 +15,11 @@ const entries = ['data/patterns.txt', 'test/shared/structures.txt'].flatMap((f) 
   readCorpus(readFileSync(f, 'utf8')),
 )
 
-function load(id: string) {
+function load(id: string, { words = true } = {}) {
   const e = entries.find((x) => x.id === id)
   if (!e?.readings[0]) throw new Error(`${id} がない`)
   const { tokens } = e
-  const reading: Reading = e.readings[0]
+  const reading: Reading = words ? e.readings[0] : { ...e.readings[0], words: [] }
   const at = (text: string, nth = 0): Bracket => {
     const found = reading.brackets.filter((b) => textOf(tokens, b.from, b.to) === text)[nth]
     if (!found) throw new Error(`${text} の括弧がない`)
@@ -65,6 +65,12 @@ describe('仕様書の図と同じ言い方になる', () => {
   })
 })
 
+it('品詞が届くまで、1 語だけの括弧には役割だけを出す', () => {
+  const p01 = load('P01', { words: false })
+  expect(p01.label('hit')).toEqual({ main: 'V', sub: '過去' })
+  expect(p01.label('the town').main).toBe('O 名詞句')
+})
+
 describe('いろいろな文', () => {
   it.each([
     ['clauses', '第 1 文型 / 第 1 文型'],
@@ -82,6 +88,14 @@ describe('いろいろな文', () => {
     expect(long.label('to watch').main).toBe('V‴ 動詞のまとまり')
     expect(long.label('they').main).toBe('S⁗ 代名詞')
     expect(long.label('water').main).toBe('O⁗′ 名詞')
+  })
+
+  it('括弧の中での語の位置を言う', () => {
+    const p01 = load('P01')
+    expect(p01.word(4)).toBe('名詞。O の名詞句「the town」の中心の語。')
+    expect(p01.word(9)).toBe('前置詞。C′ の前置詞句「without power」を作る語。')
+    expect(p01.word(10)).toBe('名詞。前置詞 without の目的語。')
+    expect(load('P08').word(3)).toBe('接続詞。つなぎ「so that」の語。')
   })
 
   it('離れた語どうしの関係を言う', () => {
