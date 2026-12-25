@@ -1,0 +1,330 @@
+典型構文 24 個の見本。指示文の手本と、検査のテストに使う。書き方は src/shared/format.ts を見る。
+
+## P01
+A storm hit the town, leaving many people without power.
+
+S:NP[A storm] V:3:過去[hit] O:NP[the town], M:PCON:結果[V:5[leaving] O:NP[many people] C:PP>people[without power]].
+A art ある
+storm n 嵐が
+hit v 襲った
+the art その
+town n 町を
+leaving ving 〜のままにした
+many adj 多くの >people
+people n 人々を
+without prep 〜なしの
+power n 電気
+P01 leaving..power そして多くの人が停電した
+
+## P02
+Seeing the police, he ran away.
+
+M:PCON:時[V:3[Seeing] O:NP[the police]], S:NP[he] V:1:過去[ran away].
+Seeing ving 〜を見ると
+the art その
+police n 警察を
+he pron 彼は
+ran v 走って
+away adv 逃げた
+P02 Seeing..police 警察を見ると(時)
+
+## P03
+She was listening with her eyes closed.
+
+S:NP[She] V:1:過去進行[was listening] M:PP:付帯状況>listening[with O:NP[her eyes] C:PART[closed]].
+She pron 彼女は
+was aux 〜していた
+listening ving 聴いて
+with prep 〜の状態で
+her pron 彼女の
+eyes n 目が
+closed ved 閉じられた
+P03 with..closed 目を閉じた状態で
+
+## P04
+It is important to sleep well.
+
+S:NP#it[It] V:2:現在[is] C:ADJP[important] S:INF#it[V:1[to sleep] M:ADVP:様態>sleep[well]].
+It pron それは
+is v 〜だ
+important adj 大切な
+to to 〜すること
+sleep v 眠る
+well adv よく
+P04 It..well よく眠ることは大切だ
+
+## P05
+It was Ken that broke the window.
+
+J#cleft[It was] S:NP[Ken] J#cleft[that] V:3:過去[broke] O:NP[the window].
+It pron それは
+was v 〜だった
+Ken n ケン
+that conj 〜したのは
+broke v 割った
+the art その
+window n 窓を
+P05 It..that 窓を割ったのはケンだ
+
+## P06
+I found it hard to wake up early.
+
+S:NP[I] V:5:過去[found] O:NP#it[it] C:ADJP[hard] O:INF#it[V:1[to wake up] M:ADVP:時>wake[early]].
+I pron 私は
+found v 〜と分かった
+it pron それが
+hard adj 難しい
+to to 〜すること
+wake v 目を覚ます
+up adv 起きて
+early adv 早く
+P06 found..early 早起きは難しいと分かった
+
+## P07
+The box was so heavy that I couldn’t lift it.
+
+S:NP[The box] V:2:過去[was] C:ADJP[so#pair heavy] M:ADVCL:結果>so[J#pair[that] S:NP[I] V:3:助動詞つき[could n’t lift] O:NP[it]].
+The art その
+box n 箱は
+was v 〜だった
+so adv とても >heavy
+heavy adj 重い
+that conj 〜なので
+I pron 私は
+could aux 〜でき
+n’t adv なかった
+lift v 持ち上げる
+it pron それを
+P07 so..it とても重くて持ち上げられなかった
+
+## P08
+Speak louder so that everyone can hear you.
+
+V:1:命令[Speak] M:ADVP:様態>Speak[louder] M:ADVCL:目的[J[so that] S:NP[everyone] V:3:助動詞つき[can hear] O:NP[you]].
+Speak v 話しなさい
+louder adv もっと大きく
+so conj 〜する
+that conj ように
+everyone pron みんなが
+can aux 〜できる
+hear v 聞く
+you pron あなたを
+P08 so..you みんなに聞こえるように
+
+## P09
+I was too tired to cook.
+
+S:NP[I] V:2:過去[was] C:ADJP[too#pair tired] M:INF:程度>too[V:1[to#pair cook]].
+I pron 私は
+was v 〜だった
+too adv 〜すぎて >tired
+tired adj 疲れた
+to to 〜するには
+cook v 料理する
+P09 too..cook 疲れすぎて料理できなかった
+
+## P10
+He was kind enough to show me the way.
+
+S:NP[He] V:2:過去[was] C:ADJP[kind enough#pair] M:INF:程度>enough[V:4[to#pair show] O:NP[me] O:NP[the way]].
+He pron 彼は
+was v 〜だった
+kind adj 親切な
+enough adv 十分に >kind
+to to 〜するほど
+show v 教える
+me pron 私に
+the art その
+way n 道を
+P10 kind..way 道を教えてくれるほど親切
+
+## P11
+The more you practice, the better you get.
+
+M:ADVCL:比例[M:ADVP:程度>practice#pair[The more] S:NP[you] V:1:現在[practice]], C:ADJP#pair[the better] S:NP[you] V:2:現在[get].
+The adv 〜すれば >more
+more adv 多く
+you pron あなたが
+practice v 練習する
+the adv それだけ >better
+better adj より上手な
+you pron あなたは
+get v 〜になる
+P11 The..get 練習すればするほど上手になる
+
+## P12
+She speaks not only English but also French.
+
+S:NP[She] V:3:現在[speaks] O:NP[J#pair[not only] NP[English] J#pair[but also] NP[French]].
+She pron 彼女は
+speaks v 話す
+not adv 〜でなく
+only adv 〜だけ
+English n 英語
+but conj むしろ
+also adv 〜も
+French n フランス語を
+P12 not..French 英語だけでなくフランス語も
+
+## P13
+What matters is not speed but accuracy.
+
+S:NCL[S:NP[What] V:1:現在[matters]] V:2:現在[is] C:NP[J#pair[not] NP[speed] J#pair[but] NP[accuracy]].
+What rel 〜すること
+matters v 重要である
+is v 〜だ
+not adv 〜ではなく
+speed n 速さ
+but conj むしろ
+accuracy n 正確さ
+P13 not..accuracy 速さではなく正確さ
+
+## P14
+Never have I seen such a view.
+
+M:ADVP:頻度>seen[Never] V#verb[have] S:NP[I] V:3:現在完了#verb[seen] O:NP[such a view].
+Never adv 一度も〜ない
+have aux 〜したことが
+I pron 私は
+seen ved 見た
+such adj こんな >view
+a art 1つの
+view n 景色を
+P14 Never..seen こんな景色は一度も見たことがない
+
+## P15
+If I had time, I would join you.
+
+M:ADVCL:条件[J[If] S:NP[I] V:3:仮定法過去[had] O:NP[time]], S:NP[I] V:3:仮定法過去[would join] O:NP[you].
+If conj もし〜なら
+I pron 私が
+had v 持っている
+time n 時間を
+I pron 私は
+would aux 〜するのに
+join v 加わる
+you pron あなたに
+P15 If..you もし時間があれば加わるのに
+
+## P16
+If I had known, I would have told you.
+
+M:ADVCL:条件[J[If] S:NP[I] V:1:仮定法過去完了[had known]], S:NP[I] V:3:仮定法過去完了[would have told] O:NP[you].
+If conj もし〜なら
+I pron 私が
+had aux 〜していた
+known ved 知って
+I pron 私は
+would aux 〜だろうに
+have aux 〜した
+told ved 話した
+you pron あなたに
+P16 If..you もし知っていたら話したのに
+
+## P17
+He talks as if he knew everything.
+
+S:NP[He] V:1:現在[talks] M:ADVCL:様態[J[as if] S:NP[he] V:3:仮定法過去[knew] O:NP[everything]].
+He pron 彼は
+talks v 話す
+as conj まるで
+if conj 〜のように
+he pron 彼が
+knew v 知っている
+everything pron 何でも
+P17 as..everything まるで何でも知っているかのように
+
+## P18
+He gave me a watch, which I still use.
+
+S:NP[He] V:4:過去[gave] O:NP[me] O:NP[a watch, ADJCL[O:NP[which] S:NP[I] M:ADVP:時>use[still] V:3:現在[use]]].
+He pron 彼は
+gave v くれた
+me pron 私に
+a art 1つの
+watch n 腕時計を
+which rel それを
+I pron 私は
+still adv 今も
+use v 使っている
+P18 which..use そしてそれを今も使っている
+
+## P19
+I saw him cross the street.
+
+S:NP[I] V:5:過去[saw] O:NP[him] C:INF[V:3[cross] O:NP[the street]].
+I pron 私は
+saw v 見た
+him pron 彼が
+cross v 渡るのを
+the art その
+street n 通りを
+P19 saw..street 彼が通りを渡るのを見た
+
+## P20
+No sooner had I sat down than the phone rang.
+
+M:ADVP:時>sat#pair[No sooner] V#verb[had] S:NP[I] V:1:過去完了#verb[sat down] M:ADVCL:比較>sooner[J#pair[than] S:NP[the phone] V:1:過去[rang]].
+No adv 〜ない >sooner
+sooner adv もっと早く
+had aux 〜していた
+I pron 私が
+sat ved 座って
+down adv 下に
+than conj 〜よりも
+the art その
+phone n 電話が
+rang v 鳴った
+P20 No..rang 座るとすぐに電話が鳴った
+
+## P21
+Not all birds can fly.
+
+S:NP[Not all birds] V:1:助動詞つき[can fly].
+Not adv 〜ではない >all
+all adj すべての >birds
+birds n 鳥が
+can aux 〜できる
+fly v 飛ぶ
+P21 Not..birds すべての鳥が飛べるとは限らない
+
+## P22
+You cannot be too careful when driving.
+
+S:NP[You] V:2:助動詞つき[cannot be] C:ADJP[too careful] M:ADVCL:時[J[when] V:1[driving]].
+You pron あなたは
+cannot aux 〜できない
+be v 〜である
+too adv 〜すぎる >careful
+careful adj 注意深い
+when conj 〜するとき
+driving ving 運転している
+P22 cannot..careful いくら注意してもしすぎではない
+
+## P23
+The news that he won surprised us.
+
+S:NP[The news AP:NCL[J[that] S:NP[he] V:1:過去[won]]] V:3:過去[surprised] O:NP[us].
+The art その
+news n 知らせが
+that conj 〜という
+he pron 彼が
+won v 勝った
+surprised v 驚かせた
+us pron 私たちを
+P23 news..won 彼が勝ったという知らせ
+P24 The..us 知らせのおかげで私たちは驚いた
+
+## P24
+The heavy snow kept us from going out.
+
+S:NP[The heavy snow] V:3:過去[kept] O:NP[us] M:PP:対象>kept[from GER[V:1[going out]]].
+The art その
+heavy adj 激しい >snow
+snow n 雪が
+kept v 妨げた
+us pron 私たちを
+from prep 〜から
+going ger 行くこと
+out adv 外へ
+P24 The..out 大雪のせいで外出できなかった

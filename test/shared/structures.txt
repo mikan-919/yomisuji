@@ -1,0 +1,194 @@
+典型構文のほかに、括弧の付け方の迷いやすいところを集めた正しい解析。検査のテストに使う。
+
+## question
+What are you looking at?
+
+O:NP[What] V#verb[are] S:NP[you] V:3:現在進行#verb[looking at]?
+What wh 何を
+are aux 〜しているのか
+you pron あなたは
+looking ving 見て
+at prep 〜を
+
+## tag
+You didn’t turn it off, did you?
+
+S:NP[You] V:3:過去#verb[did n’t turn] O:NP[it] V#verb[off], INS:MAIN[V:過去[did] S:NP[you]]?
+You pron あなたは
+did aux 〜し
+n’t adv なかった
+turn v 回す
+it pron それを
+off adv 消して
+did aux 〜したか
+you pron あなたは
+
+## there
+There is a book on the desk.
+
+M:ADVP>is[There] V:1:現在[is] S:NP[a book] M:PP:場所>is[on the desk].
+There adv そこに
+is v 〜がある
+a art 1冊の
+book n 本が
+on prep 〜の上に
+the art その
+desk n 机
+
+## coordination
+He washed and dried the dishes, opened the door and left.
+
+S:NP[He] V:3:過去[V[washed] J[and] V[dried]] O:NP[the dishes], V:3:過去[opened] O:NP[the door] J[and] V:1:過去[left].
+He pron 彼は
+washed v 洗った
+and conj そして
+dried v ふいた
+the art その
+dishes n 皿を
+opened v 開けた
+the art その
+door n ドアを
+and conj そして
+left v 去った
+
+## clauses
+He came at noon, but she had already left.
+
+MAIN[S:NP[He] V:1:過去[came] M:PP:時>came[at noon]], J[but] MAIN[S:NP[she] V:1:過去完了[had already left]].
+He pron 彼は
+came v 来た
+at prep 〜に
+noon n 正午
+but conj しかし
+she pron 彼女は
+had aux 〜していた
+already adv もう
+left ved 去って
+
+## relative
+The house I live in was built by my grandfather.
+
+S:NP[The house ADJCL[S:NP[I] V:3:現在@house[live in]]] V:3:過去・受動態[was built] M:PP:動作主>built[by my grandfather].
+The art その
+house n 家は
+I pron 私が
+live v 住んでいる
+in prep 〜の中に
+was aux 〜された
+built ved 建て
+by prep 〜によって
+my pron 私の
+grandfather n 祖父
+
+## passive4
+I was given a book to read on the train.
+
+S:NP[I] V:4:過去・受動態[was given] O:NP[a book INF[V:3@book[to read] M:PP:場所>read[on the train]]].
+I pron 私は
+was aux 〜された
+given ved 与え
+a art 1冊の
+book n 本を
+to to 〜するための
+read v 読む
+on prep 〜の中で
+the art その
+train n 電車
+
+## quote
+“I’m afraid of dogs,” the boy said.
+
+O:NCL[S:NP[I] V:2:現在[’m] C:ADJP[afraid] M:PP:対象>afraid[of dogs]] S:NP[the boy] V:3:過去[said].
+I pron 私は
+’m v 〜だ
+afraid adj こわい
+of prep 〜が
+dogs n 犬
+the art その
+boy n 少年は
+said v 言った
+
+## absolute
+The sun having set, we decided to go home.
+
+M:PCON:理由[S:NP[The sun] V:1:完了[having set]], S:NP[we] V:3:過去[decided] O:INF[V:1[to go] M:ADVP:場所>go[home]].
+The art その
+sun n 太陽が
+having aux 〜したので
+set ved 沈む
+we pron 私たちは
+decided v 決めた
+to to 〜すること
+go v 帰る
+home adv 家へ
+
+## for-to
+It is hard for me to be patient.
+
+S:NP#it[It] V:2:現在[is] C:ADJP[hard] S:INF#it[M:PP:意味上の主語>be[for me] V:2[to be] C:ADJP[patient]].
+It pron それは
+is v 〜だ
+hard adj 難しい
+for prep 〜が
+me pron 私
+to to 〜すること
+be v 〜である
+patient adj がまん強い
+
+## compare
+She runs as fast as her brother does.
+
+S:NP[She] V:1:現在[runs] M:ADVP:様態>runs[as#pair fast] M:ADVCL:比較>fast[J#pair[as] S:NP[her brother] V:1:現在[does]].
+She pron 彼女は
+runs v 走る
+as adv 同じくらい >fast
+fast adv 速く
+as conj 〜と
+her pron 彼女の
+brother n 兄が
+does v 走る
+
+## both
+We work both in Tokyo and in Osaka.
+
+S:NP[We] V:1:現在[work] M:PP:場所>work[J#pair[both] PP[in Tokyo] J#pair[and] PP[in Osaka]].
+We pron 私たちは
+work v 働く
+both conj 両方で
+in prep 〜で
+Tokyo n 東京
+and conj そして
+in prep 〜で
+Osaka n 大阪
+
+## fragment
+A cup of coffee, please.
+
+O:NP[A cup PP>cup[of coffee]], INS:ADVP[please].
+A art 1つの
+cup n カップ
+of prep 〜の
+coffee n コーヒー
+please adv お願いします
+
+## which
+He said nothing, which made me angry.
+
+S:NP[He] V:3:過去[said] O:NP[nothing], M:ADJCL>main[S:NP[which] V:5:過去[made] O:NP[me] C:ADJP[angry]].
+He pron 彼は
+said v 言った
+nothing pron 何も〜ない
+which rel そのことが
+made v 〜にした
+me pron 私を
+angry adj 怒った
+
+## being
+Being rich is not everything.
+
+S:GER[V:2[Being] C:ADJP[rich]] V:2:現在[is not] C:NP[everything].
+Being ger 〜であること
+rich adj 裕福な
+is v 〜だ
+not adv 〜ではない
+everything pron すべて
