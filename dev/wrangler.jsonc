@@ -1,0 +1,22 @@
+{
+  // 手元で動かすための設定。モデルは dev/server.ts の偽物を使うので、鍵がなくても動く
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "yomisuji-dev",
+  "main": "./server.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "assets": {
+    "directory": "../dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/s/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "yomisuji",
+      "database_id": "local",
+      "migrations_dir": "../migrations"
+    }
+  ]
+}

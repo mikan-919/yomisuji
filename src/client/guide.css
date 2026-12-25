@@ -1,0 +1,87 @@
+.guide .top {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.guide .brand {
+  justify-self: start;
+}
+
+.guide h1 {
+  margin-block: 32px 12px;
+  font-size: 26px;
+}
+
+.guide h2 {
+  margin-block: 48px 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 20px;
+}
+
+.guide h3 {
+  margin-block: 24px 6px;
+  font-size: 16px;
+}
+
+.guide li {
+  margin-block: 6px;
+}
+
+.guide li ul {
+  color: var(--muted);
+}
+
+.legend,
+.toc,
+.pattern-list {
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  padding-left: 12px;
+  border-left: 4px solid var(--color);
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 16px;
+}
+
+.pattern-list li {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  margin-block: 8px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+th,
+td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+thead th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+tbody th {
+  min-width: 6em;
+  font-weight: 600;
+}

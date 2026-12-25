@@ -1,0 +1,1054 @@
+典型構文 24 個 × 3 文の正解。サイトの「同じ構文の例文」にも使うので、語の意味も付けてある。
+別々に作った 2 つの正解を突き合わせ、食い違いを文法の規則で決めたもの。書き方は src/shared/format.ts を見る。
+
+## P01-1
+The bridge collapsed, killing three workers.
+
+S:NP[The bridge] V:1:過去[collapsed], M:PCON:結果[V:3[killing] O:NP[three workers]].
+The art その
+bridge n 橋が
+collapsed v 崩れ落ちた
+killing ving 死なせた
+three adj 3人の >workers
+workers n 作業員を
+P01 killing..workers そして作業員 3 人が亡くなった
+
+## P01-2
+He dropped the glass, breaking it into pieces.
+
+S:NP[He] V:3:過去[dropped] O:NP[the glass], M:PCON:結果[V:3[breaking] O:NP[it] M:PP:結果>breaking[into pieces]].
+He pron 彼は
+dropped v 落とした
+the art その
+glass n グラスを
+breaking ving 割った
+it pron それを
+into prep 〜の状態に
+pieces n 破片
+P01 breaking..pieces そしてそれを粉々に割ってしまった
+
+## P01-3
+The company raised its prices, making its customers angry.
+
+S:NP[The company] V:3:過去[raised] O:NP[its prices], M:PCON:結果[V:5[making] O:NP[its customers] C:ADJP[angry]].
+The art その
+company n 会社は
+raised v 上げた
+its pron その
+prices n 値段を
+making ving 〜にした
+its pron その
+customers n 客を
+angry adj 怒った
+P01 making..angry そして客を怒らせた
+
+## P02-1
+Walking along the river, I met an old friend.
+
+M:PCON:時[V:1[Walking] M:PP:場所>Walking[along the river]], S:NP[I] V:3:過去[met] O:NP[an old friend].
+Walking ving 歩いていると
+along prep 〜に沿って
+the art その
+river n 川
+I pron 私は
+met v 会った
+an art 1人の
+old adj 昔からの >friend
+friend n 友人に
+P02 Walking..river 川沿いを歩いていると(時)
+
+## P02-2
+Written in simple English, the book is easy to read.
+
+M:PCON:理由[V:3:受動態[Written] M:PP:手段>Written[in simple English]], S:NP[the book] V:2:現在[is] C:ADJP[easy] M:INF:対象>easy[V:3@book[to read]].
+Written ved 書かれていて
+in prep 〜で
+simple adj やさしい >English
+English n 英語
+the art その
+book n 本は
+is v 〜だ
+easy adj 易しい
+to to 〜するのに
+read v 読む
+P02 Written..English やさしい英語で書かれているので(理由)
+
+## P02-3
+Not knowing what to say, she kept silent.
+
+M:PCON:理由[V:3[Not knowing] O:INF[O:NP[what] V:3[to say]]], S:NP[she] V:2:過去[kept] C:ADJP[silent].
+Not adv 〜ないので
+knowing ving 分から
+what wh 何を
+to to 〜すべきか
+say v 言う
+she pron 彼女は
+kept v 〜のままでいた
+silent adj 黙った
+P02 Not..say 何と言えばよいか分からなかったので(理由)
+
+## P03-1
+Don’t speak with your mouth full.
+
+V:1:命令[Don’t speak] M:PP:付帯状況>speak[with O:NP[your mouth] C:ADJP[full]].
+Do aux 〜しては
+n’t adv いけない
+speak v 話す
+with prep 〜の状態で
+your pron あなたの
+mouth n 口が
+full adj いっぱいの
+P03 with..full 口に物をいっぱい入れたままで
+
+## P03-2
+He fell asleep with the TV on.
+
+S:NP[He] V:2:過去[fell] C:ADJP[asleep] M:PP:付帯状況>fell[with O:NP[the TV] C:ADVP[on]].
+He pron 彼は
+fell v 〜になった
+asleep adj 眠った状態の
+with prep 〜の状態で
+the art その
+TV n テレビが
+on adv ついて
+P03 with..on テレビをつけたままで
+
+## P03-3
+She waited for me with her arms folded.
+
+S:NP[She] V:1:過去[waited] M:PP:対象>waited[for me] M:PP:付帯状況>waited[with O:NP[her arms] C:PART[folded]].
+She pron 彼女は
+waited v 待った
+for prep 〜を
+me pron 私
+with prep 〜の状態で
+her pron 彼女の
+arms n 腕が
+folded ved 組まれた
+P03 with..folded 腕を組んだままで
+
+## P04-1
+It is dangerous to swim in this river.
+
+S:NP#it[It] V:2:現在[is] C:ADJP[dangerous] S:INF#it[V:1[to swim] M:PP:場所>swim[in this river]].
+It pron それは
+is v 〜だ
+dangerous adj 危険な
+to to 〜すること
+swim v 泳ぐ
+in prep 〜で
+this adj この >river
+river n 川
+P04 It..river この川で泳ぐのは危険だ
+
+## P04-2
+It is true that he passed the exam.
+
+S:NP#it[It] V:2:現在[is] C:ADJP[true] S:NCL#it[J[that] S:NP[he] V:3:過去[passed] O:NP[the exam]].
+It pron それは
+is v 〜だ
+true adj 本当の
+that conj 〜ということ
+he pron 彼が
+passed v 合格した
+the art その
+exam n 試験に
+P04 It..exam 彼が試験に合格したのは本当だ
+
+## P04-3
+It took me two hours to finish the report.
+
+S:NP#it[It] V:4:過去[took] O:NP[me] O:NP[two hours] S:INF#it[V:3[to finish] O:NP[the report]].
+It pron それは
+took v 〜かかった
+me pron 私に
+two adj 2つの >hours
+hours n 時間を
+to to 〜すること
+finish v 仕上げる
+the art その
+report n 報告書を
+P04 It..report 報告書を仕上げるのに 2 時間かかった
+
+## P05-1
+It was yesterday that I lost my wallet.
+
+J#cleft[It was] M:ADVP:時>lost[yesterday] J#cleft[that] S:NP[I] V:3:過去[lost] O:NP[my wallet].
+It pron それは
+was v 〜だった
+yesterday adv 昨日
+that conj 〜したのは
+I pron 私が
+lost v なくした
+my pron 私の
+wallet n 財布を
+P05 It..wallet 財布をなくしたのは昨日だ
+
+## P05-2
+It was my sister that told me the truth.
+
+J#cleft[It was] S:NP[my sister] J#cleft[that] V:4:過去[told] O:NP[me] O:NP[the truth].
+It pron それは
+was v 〜だった
+my pron 私の
+sister n 姉
+that conj 〜したのは
+told v 話した
+me pron 私に
+the art その
+truth n 本当のことを
+P05 It..truth 本当のことを話してくれたのは姉だ
+
+## P05-3
+It was in this room that they signed the contract.
+
+J#cleft[It was] M:PP:場所>signed[in this room] J#cleft[that] S:NP[they] V:3:過去[signed] O:NP[the contract].
+It pron それは
+was v 〜だった
+in prep 〜で
+this adj この >room
+room n 部屋
+that conj 〜したのは
+they pron 彼らが
+signed v 署名した
+the art その
+contract n 契約書に
+P05 It..contract 契約書に署名したのはこの部屋でだ
+
+## P06-1
+I think it important to keep a promise.
+
+S:NP[I] V:5:現在[think] O:NP#it[it] C:ADJP[important] O:INF#it[V:3[to keep] O:NP[a promise]].
+I pron 私は
+think v 〜と思う
+it pron それが
+important adj 大切な
+to to 〜すること
+keep v 守る
+a art 1つの
+promise n 約束を
+P06 think..promise 約束を守るのは大切だと思う
+
+## P06-2
+The Internet made it possible to work from home.
+
+S:NP[The Internet] V:5:過去[made] O:NP#it[it] C:ADJP[possible] O:INF#it[V:1[to work] M:PP:場所>work[from home]].
+The art その
+Internet n ネットは
+made v 〜にした
+it pron それを
+possible adj 可能な
+to to 〜すること
+work v 働く
+from prep 〜から
+home n 家
+P06 made..home 家で働くことを可能にした
+
+## P06-3
+She made it clear that she disagreed.
+
+S:NP[She] V:5:過去[made] O:NP#it[it] C:ADJP[clear] O:NCL#it[J[that] S:NP[she] V:1:過去[disagreed]].
+She pron 彼女は
+made v 〜にした
+it pron それを
+clear adj 明らかな
+that conj 〜ということ
+she pron 彼女が
+disagreed v 反対した
+P06 made..disagreed 反対だということをはっきりさせた
+
+## P07-1
+He spoke so fast that nobody understood him.
+
+S:NP[He] V:1:過去[spoke] M:ADVP:様態>spoke[so#pair fast] M:ADVCL:結果>so[J#pair[that] S:NP[nobody] V:3:過去[understood] O:NP[him]].
+He pron 彼は
+spoke v 話した
+so adv とても >fast
+fast adv 速く
+that conj 〜なので
+nobody pron 誰も〜ない
+understood v 理解した
+him pron 彼を
+P07 so..him とても速く話したので、誰も理解できなかった
+
+## P07-2
+It was such a cold day that the lake froze.
+
+S:NP[It] V:2:過去[was] C:NP[such#pair a cold day] M:ADVCL:結果>such[J#pair[that] S:NP[the lake] V:1:過去[froze]].
+It pron その日は
+was v 〜だった
+such adj とても >day
+a art 1つの
+cold adj 寒い >day
+day n 日
+that conj 〜なので
+the art その
+lake n 湖が
+froze v 凍った
+P07 such..froze とても寒い日だったので、湖が凍った
+
+## P07-3
+The movie was so boring that I fell asleep.
+
+S:NP[The movie] V:2:過去[was] C:ADJP[so#pair boring] M:ADVCL:結果>so[J#pair[that] S:NP[I] V:2:過去[fell] C:ADJP[asleep]].
+The art その
+movie n 映画は
+was v 〜だった
+so adv とても >boring
+boring adj 退屈な
+that conj 〜なので
+I pron 私は
+fell v 〜になった
+asleep adj 眠った状態の
+P07 so..asleep とても退屈だったので、眠ってしまった
+
+## P08-1
+I’ll give you a map so that you can find the hotel.
+
+S:NP[I] V:4:未来[’ll give] O:NP[you] O:NP[a map] M:ADVCL:目的[J[so that] S:NP[you] V:3:助動詞つき[can find] O:NP[the hotel]].
+I pron 私は
+’ll aux 〜しよう
+give v 渡す
+you pron あなたに
+a art 1枚の
+map n 地図を
+so conj 〜する
+that conj ように
+you pron あなたが
+can aux 〜できる
+find v 見つける
+the art その
+hotel n ホテルを
+P08 so..hotel ホテルを見つけられるように
+
+## P08-2
+She left early so that she could catch the first train.
+
+S:NP[She] V:1:過去[left] M:ADVP:時>left[early] M:ADVCL:目的[J[so that] S:NP[she] V:3:助動詞つき[could catch] O:NP[the first train]].
+She pron 彼女は
+left v 出発した
+early adv 早く
+so conj 〜する
+that conj ように
+she pron 彼女が
+could aux 〜できる
+catch v 間に合う
+the art その
+first adj 最初の >train
+train n 電車に
+P08 so..train 始発電車に乗れるように
+
+## P08-3
+Please turn down the music so that the baby will sleep.
+
+INS:ADVP[Please] V:3:命令[turn down] O:NP[the music] M:ADVCL:目的[J[so that] S:NP[the baby] V:1:未来[will sleep]].
+Please adv どうか
+turn v 下げて
+down adv 小さく
+the art その
+music n 音楽を
+so conj 〜する
+that conj ように
+the art その
+baby n 赤ちゃんが
+will aux 〜するだろう
+sleep v 眠る
+P08 so..sleep 赤ちゃんが眠れるように
+
+## P09-1
+This coffee is too hot to drink.
+
+S:NP[This coffee] V:2:現在[is] C:ADJP[too#pair hot] M:INF:程度>too[V:3@coffee[to#pair drink]].
+This adj この >coffee
+coffee n コーヒーは
+is v 〜だ
+too adv 〜すぎて >hot
+hot adj 熱い
+to to 〜するには
+drink v 飲む
+P09 too..drink 熱すぎて飲めない
+
+## P09-2
+He was too proud to ask for help.
+
+S:NP[He] V:2:過去[was] C:ADJP[too#pair proud] M:INF:程度>too[V:1[to#pair ask] M:PP:対象>ask[for help]].
+He pron 彼は
+was v 〜だった
+too adv 〜すぎて >proud
+proud adj 誇り高い
+to to 〜するには
+ask v 頼む
+for prep 〜を
+help n 助け
+P09 too..help プライドが高すぎて、助けを求められなかった
+
+## P09-3
+The box is too heavy for me to carry.
+
+S:NP[The box] V:2:現在[is] C:ADJP[too#pair heavy] M:INF:程度>too[M:PP:意味上の主語>carry[for me] V:3@box[to#pair carry]].
+The art その
+box n 箱は
+is v 〜だ
+too adv 〜すぎて >heavy
+heavy adj 重い
+for prep 〜が
+me pron 私
+to to 〜するには
+carry v 運ぶ
+P09 too..carry 重すぎて、私には運べない
+
+## P10-1
+She is old enough to drive a car.
+
+S:NP[She] V:2:現在[is] C:ADJP[old enough#pair] M:INF:程度>enough[V:3[to#pair drive] O:NP[a car]].
+She pron 彼女は
+is v 〜だ
+old adj 年を取った
+enough adv 十分に >old
+to to 〜するほど
+drive v 運転する
+a art 1台の
+car n 車を
+P10 old..car 車を運転できる年齢だ
+
+## P10-2
+He ran fast enough to win the race.
+
+S:NP[He] V:1:過去[ran] M:ADVP:様態>ran[fast enough#pair] M:INF:程度>enough[V:3[to#pair win] O:NP[the race]].
+He pron 彼は
+ran v 走った
+fast adv 速く
+enough adv 十分に >fast
+to to 〜するほど
+win v 勝つ
+the art その
+race n 競走に
+P10 fast..race 競走に勝てるほど速く
+
+## P10-3
+The room is large enough to hold fifty people.
+
+S:NP[The room] V:2:現在[is] C:ADJP[large enough#pair] M:INF:程度>enough[V:3[to#pair hold] O:NP[fifty people]].
+The art その
+room n 部屋は
+is v 〜だ
+large adj 広い
+enough adv 十分に >large
+to to 〜するほど
+hold v 収容する
+fifty adj 50人の >people
+people n 人々を
+P10 large..people 50 人が入れるほど広い
+
+## P11-1
+The older we grow, the wiser we become.
+
+M:ADVCL:比例[C:ADJP#pair[The older] S:NP[we] V:2:現在[grow]], C:ADJP#pair[the wiser] S:NP[we] V:2:現在[become].
+The adv 〜すれば >older
+older adj より年を取った
+we pron 私たちが
+grow v 〜になる
+the adv それだけ >wiser
+wiser adj より賢い
+we pron 私たちは
+become v 〜になる
+P11 The..become 年を取るほど賢くなる
+
+## P11-2
+The sooner you start, the earlier you will finish.
+
+M:ADVCL:比例[M:ADVP:時>start#pair[The sooner] S:NP[you] V:1:現在[start]], M:ADVP:時>finish#pair[the earlier] S:NP[you] V:1:未来[will finish].
+The adv 〜すれば >sooner
+sooner adv より早く
+you pron あなたが
+start v 始める
+the adv それだけ >earlier
+earlier adv より早く
+you pron あなたは
+will aux 〜するだろう
+finish v 終わる
+P11 The..finish 早く始めるほど早く終わる
+
+## P11-3
+The more he has, the more he wants.
+
+M:ADVCL:比例[O:NP#pair[The more] S:NP[he] V:3:現在[has]], O:NP#pair[the more] S:NP[he] V:3:現在[wants].
+The adv 〜すれば >more
+more pron より多くを
+he pron 彼が
+has v 持っている
+the adv それだけ >more
+more pron より多くを
+he pron 彼は
+wants v 欲しがる
+P11 The..wants 持てば持つほど欲しくなる
+
+## P12-1
+He is not only a singer but also an actor.
+
+S:NP[He] V:2:現在[is] C:NP[J#pair[not only] NP[a singer] J#pair[but also] NP[an actor]].
+He pron 彼は
+is v 〜だ
+not adv 〜でなく
+only adv 〜だけ
+a art 1人の
+singer n 歌手
+but conj むしろ
+also adv 〜も
+an art 1人の
+actor n 俳優
+P12 not..actor 歌手であるだけでなく俳優でもある
+
+## P12-2
+Not only the students but also the teacher laughed.
+
+S:NP[J#pair[Not only] NP[the students] J#pair[but also] NP[the teacher]] V:1:過去[laughed].
+Not adv 〜でなく
+only adv 〜だけ
+the art その
+students n 生徒たち
+but conj むしろ
+also adv 〜も
+the art その
+teacher n 先生が
+laughed v 笑った
+P12 Not..teacher 生徒たちだけでなく先生も
+
+## P12-3
+The song is popular not only in Japan but also in Korea.
+
+S:NP[The song] V:2:現在[is] C:ADJP[popular] M:PP:場所>popular[J#pair[not only] PP[in Japan] J#pair[but also] PP[in Korea]].
+The art その
+song n 歌は
+is v 〜だ
+popular adj 人気がある
+not adv 〜でなく
+only adv 〜だけ
+in prep 〜で
+Japan n 日本
+but conj むしろ
+also adv 〜も
+in prep 〜で
+Korea n 韓国
+P12 not..Korea 日本だけでなく韓国でも
+
+## P13-1
+He is not a doctor but a nurse.
+
+S:NP[He] V:2:現在[is] C:NP[J#pair[not] NP[a doctor] J#pair[but] NP[a nurse]].
+He pron 彼は
+is v 〜だ
+not adv 〜ではなく
+a art 1人の
+doctor n 医者
+but conj むしろ
+a art 1人の
+nurse n 看護師
+P13 not..nurse 医者ではなく看護師
+
+## P13-2
+She cried not because she was sad but because she was happy.
+
+S:NP[She] V:1:過去[cried] M:ADVCL:理由[J#pair[not] ADVCL[J[because] S:NP[she] V:2:過去[was] C:ADJP[sad]] J#pair[but] ADVCL[J[because] S:NP[she] V:2:過去[was] C:ADJP[happy]]].
+She pron 彼女は
+cried v 泣いた
+not adv 〜ではなく
+because conj 〜なので
+she pron 彼女が
+was v 〜だった
+sad adj 悲しい
+but conj むしろ
+because conj 〜なので
+she pron 彼女が
+was v 〜だった
+happy adj うれしい
+P13 not..happy 悲しかったからではなく、うれしかったから
+
+## P13-3
+The problem is not the price but the quality.
+
+S:NP[The problem] V:2:現在[is] C:NP[J#pair[not] NP[the price] J#pair[but] NP[the quality]].
+The art その
+problem n 問題は
+is v 〜だ
+not adv 〜ではなく
+the art その
+price n 値段
+but conj むしろ
+the art その
+quality n 質
+P13 not..quality 値段ではなく質
+
+## P14-1
+Little did I dream that I would win.
+
+M:ADVP:程度>dream[Little] V#verb[did] S:NP[I] V:3:過去#verb[dream] O:NCL[J[that] S:NP[I] V:1:助動詞つき[would win]].
+Little adv 少しも〜ない
+did aux 〜した
+I pron 私は
+dream v 夢に見る
+that conj 〜と
+I pron 私が
+would aux 〜するだろう
+win v 勝つ
+P14 Little..win 自分が勝つとは夢にも思わなかった
+
+## P14-2
+Rarely does he speak about his family.
+
+M:ADVP:頻度>speak[Rarely] V#verb[does] S:NP[he] V:1:現在#verb[speak] M:PP:対象>speak[about his family].
+Rarely adv めったに〜ない
+does aux 〜する
+he pron 彼は
+speak v 話す
+about prep 〜について
+his pron 彼の
+family n 家族
+P14 Rarely..family めったに家族のことを話さない
+
+## P14-3
+Under no circumstances should you open this door.
+
+M:PP:条件>open[Under no circumstances] V#verb[should] S:NP[you] V:3:助動詞つき#verb[open] O:NP[this door].
+Under prep 〜のもとで
+no adj 1つも〜ない >circumstances
+circumstances n 事情
+should aux 〜すべきだ
+you pron あなたは
+open v 開ける
+this adj この >door
+door n ドアを
+P14 Under..door どんな事情があっても開けてはいけない
+
+## P15-1
+If I were you, I would accept the offer.
+
+M:ADVCL:条件[J[If] S:NP[I] V:2:仮定法過去[were] C:NP[you]], S:NP[I] V:3:仮定法過去[would accept] O:NP[the offer].
+If conj もし〜なら
+I pron 私が
+were v 〜である
+you pron あなた
+I pron 私は
+would aux 〜するのに
+accept v 受け入れる
+the art その
+offer n 申し出を
+P15 If..offer もし私があなたなら受け入れるのに
+
+## P15-2
+If we had a car, we could go to the beach.
+
+M:ADVCL:条件[J[If] S:NP[we] V:3:仮定法過去[had] O:NP[a car]], S:NP[we] V:1:仮定法過去[could go] M:PP:場所>go[to the beach].
+If conj もし〜なら
+we pron 私たちが
+had v 持っている
+a art 1台の
+car n 車を
+we pron 私たちは
+could aux 〜できるのに
+go v 行く
+to prep 〜へ
+the art その
+beach n 浜辺
+P15 If..beach もし車があれば浜辺に行けるのに
+
+## P15-3
+What would you do if you won the lottery?
+
+O:NP[What] V#verb[would] S:NP[you] V:3:仮定法過去#verb[do] M:ADVCL:条件[J[if] S:NP[you] V:3:仮定法過去[won] O:NP[the lottery]]?
+What wh 何を
+would aux 〜するだろう
+you pron あなたは
+do v する
+if conj もし〜なら
+you pron あなたが
+won v 当てる
+the art その
+lottery n 宝くじを
+P15 What..lottery もし宝くじに当たったら何をするか
+
+## P16-1
+If she had studied harder, she would have passed the test.
+
+M:ADVCL:条件[J[If] S:NP[she] V:1:仮定法過去完了[had studied] M:ADVP:様態>studied[harder]], S:NP[she] V:3:仮定法過去完了[would have passed] O:NP[the test].
+If conj もし〜なら
+she pron 彼女が
+had aux 〜していた
+studied ved 勉強して
+harder adv もっと熱心に
+she pron 彼女は
+would aux 〜だろうに
+have aux 〜した
+passed ved 合格した
+the art その
+test n テストに
+P16 If..test もっと勉強していたら合格していただろうに
+
+## P16-2
+If it had not rained, we could have played tennis.
+
+M:ADVCL:条件[J[If] S:NP[it] V:1:仮定法過去完了[had not rained]], S:NP[we] V:3:仮定法過去完了[could have played] O:NP[tennis].
+If conj もし〜なら
+it pron (訳さない)
+had aux 〜していた
+not adv 〜なかった
+rained ved 雨が降って
+we pron 私たちは
+could aux 〜できたのに
+have aux 〜した
+played ved した
+tennis n テニスを
+P16 If..tennis 雨が降らなかったらテニスができたのに
+
+## P16-3
+He might have survived if the ambulance had come earlier.
+
+S:NP[He] V:1:仮定法過去完了[might have survived] M:ADVCL:条件[J[if] S:NP[the ambulance] V:1:仮定法過去完了[had come] M:ADVP:時>come[earlier]].
+He pron 彼は
+might aux 〜かもしれない
+have aux 〜した
+survived ved 助かった
+if conj もし〜なら
+the art その
+ambulance n 救急車が
+had aux 〜していた
+come ved 来て
+earlier adv もっと早く
+P16 He..earlier 救急車がもっと早く来ていたら助かったかもしれない
+
+## P17-1
+She looked as if she had seen a ghost.
+
+S:NP[She] V:1:過去[looked] M:ADVCL:様態[J[as if] S:NP[she] V:3:仮定法過去完了[had seen] O:NP[a ghost]].
+She pron 彼女は
+looked v 〜に見えた
+as conj まるで
+if conj 〜のように
+she pron 彼女が
+had aux 〜していた
+seen ved 見て
+a art 1つの
+ghost n 幽霊を
+P17 as..ghost まるで幽霊を見たかのように
+
+## P17-2
+He treats me as if I were a child.
+
+S:NP[He] V:3:現在[treats] O:NP[me] M:ADVCL:様態[J[as if] S:NP[I] V:2:仮定法過去[were] C:NP[a child]].
+He pron 彼は
+treats v 扱う
+me pron 私を
+as conj まるで
+if conj 〜のように
+I pron 私が
+were v 〜である
+a art 1人の
+child n 子ども
+P17 as..child まるで子どもであるかのように
+
+## P17-3
+They act as though nothing had happened.
+
+S:NP[They] V:1:現在[act] M:ADVCL:様態[J[as though] S:NP[nothing] V:1:仮定法過去完了[had happened]].
+They pron 彼らは
+act v ふるまう
+as conj まるで
+though conj 〜のように
+nothing pron 何も〜ない
+had aux 〜していた
+happened ved 起こって
+P17 as..happened まるで何も起こらなかったかのように
+
+## P18-1
+My uncle, who lives in Osaka, visited us last week.
+
+S:NP[My uncle, ADJCL[S:NP[who] V:1:現在[lives] M:PP:場所>lives[in Osaka]]], V:3:過去[visited] O:NP[us] M:NP:時>visited[last week].
+My pron 私の
+uncle n おじは
+who rel その人は
+lives v 住んでいる
+in prep 〜に
+Osaka n 大阪
+visited v 訪ねてきた
+us pron 私たちを
+last adj この前の >week
+week n 週に
+P18 who..Osaka おじは大阪に住んでいるのだが
+
+## P18-2
+We went to Kyoto, where we stayed for three days.
+
+S:NP[We] V:1:過去[went] M:PP:場所>went[to Kyoto, ADJCL[M:ADVP:場所>stayed[where] S:NP[we] V:1:過去[stayed] M:PP:時>stayed[for three days]]].
+We pron 私たちは
+went v 行った
+to prep 〜へ
+Kyoto n 京都
+where rel そこで
+we pron 私たちは
+stayed v 滞在した
+for prep 〜のあいだ
+three adj 3つの >days
+days n 日
+P18 where..days そしてそこに 3 日間滞在した
+
+## P18-3
+She said she was twenty, which was not true.
+
+S:NP[She] V:3:過去[said] O:NCL[S:NP[she] V:2:過去[was] C:ADJP[twenty]], M:ADJCL>main[S:NP[which] V:2:過去[was not] C:ADJP[true]].
+She pron 彼女は
+said v 言った
+she pron 彼女が
+was v 〜だった
+twenty adj 20歳の
+which rel そのことは
+was v 〜だった
+not adv 〜ではない
+true adj 本当の
+P18 which..true しかしそれは本当ではなかった
+
+## P19-1
+My mother made me clean the kitchen.
+
+S:NP[My mother] V:5:過去[made] O:NP[me] C:INF[V:3[clean] O:NP[the kitchen]].
+My pron 私の
+mother n 母は
+made v 〜させた
+me pron 私に
+clean v 掃除する
+the art その
+kitchen n 台所を
+P19 made..kitchen 私に台所を掃除させた
+
+## P19-2
+I heard someone calling my name.
+
+S:NP[I] V:5:過去[heard] O:NP[someone] C:PART[V:3[calling] O:NP[my name]].
+I pron 私は
+heard v 聞いた
+someone pron 誰かが
+calling ving 呼んでいる
+my pron 私の
+name n 名前を
+P19 heard..name 誰かが私の名前を呼んでいるのを聞いた
+
+## P19-3
+He had his hair cut yesterday.
+
+S:NP[He] V:5:過去[had] O:NP[his hair] C:PART[cut] M:ADVP:時>had[yesterday].
+He pron 彼は
+had v 〜してもらった
+his pron 彼の
+hair n 髪を
+cut ved 切られた
+yesterday adv 昨日
+P19 had..cut 髪を切ってもらった
+
+## P20-1
+Hardly had the game begun when it started to rain.
+
+M:ADVP:程度>begun#pair[Hardly] V#verb[had] S:NP[the game] V:1:過去完了#verb[begun] M:ADVCL:時[J#pair[when] S:NP[it] V:3:過去[started] O:INF[V:1[to rain]]].
+Hardly adv ほとんど〜ない
+had aux 〜していた
+the art その
+game n 試合が
+begun ved 始まって
+when conj 〜したとき
+it pron (訳さない)
+started v 始めた
+to to 〜すること
+rain v 雨が降る
+P20 Hardly..rain 試合が始まるとすぐに雨が降り出した
+
+## P20-2
+No sooner had he left the house than it began to snow.
+
+M:ADVP:時>left#pair[No sooner] V#verb[had] S:NP[he] V:3:過去完了#verb[left] O:NP[the house] M:ADVCL:比較>sooner[J#pair[than] S:NP[it] V:3:過去[began] O:INF[V:1[to snow]]].
+No adv 〜ない >sooner
+sooner adv もっと早く
+had aux 〜していた
+he pron 彼が
+left ved 出て
+the art その
+house n 家を
+than conj 〜よりも
+it pron (訳さない)
+began v 始めた
+to to 〜すること
+snow v 雪が降る
+P20 No..snow 家を出るとすぐに雪が降り始めた
+
+## P20-3
+I had scarcely closed my eyes when the alarm rang.
+
+S:NP[I] V:3:過去完了[had scarcely#pair closed] O:NP[my eyes] M:ADVCL:時[J#pair[when] S:NP[the alarm] V:1:過去[rang]].
+I pron 私は
+had aux 〜していた
+scarcely adv ほとんど〜ない
+closed ved 閉じて
+my pron 私の
+eyes n 目を
+when conj 〜したとき
+the art その
+alarm n 目覚ましが
+rang v 鳴った
+P20 scarcely..rang 目を閉じるとすぐに目覚ましが鳴った
+
+## P21-1
+The rich are not always happy.
+
+S:NP[The rich] V:2:現在[are not] M:ADVP:頻度>are[always] C:ADJP[happy].
+The art 〜な人々
+rich adj 金持ちの
+are v 〜だ
+not adv 〜ではない
+always adv いつも
+happy adj 幸せな
+P21 not..always いつも幸せだとは限らない
+
+## P21-2
+I don’t know everything about it.
+
+S:NP[I] V:3:現在[don’t know] O:NP[everything PP>everything[about it]].
+I pron 私は
+do aux 〜し
+n’t adv ない
+know v 知っている
+everything pron すべてを
+about prep 〜について
+it pron それ
+P21 n’t..everything 何もかも知っているわけではない
+
+## P21-3
+Not every student likes sports.
+
+S:NP[Not every student] V:3:現在[likes] O:NP[sports].
+Not adv 〜ではない >every
+every adj すべての >student
+student n 生徒が
+likes v 好む
+sports n スポーツを
+P21 Not..every どの生徒も好きだとは限らない
+
+## P22-1
+You cannot praise her too much.
+
+S:NP[You] V:3:助動詞つき[cannot praise] O:NP[her] M:ADVP:程度>praise[too much].
+You pron あなたは
+cannot aux 〜できない
+praise v ほめる
+her pron 彼女を
+too adv 〜すぎる >much
+much adv 多く
+P22 cannot..much いくらほめてもほめすぎることはない
+
+## P22-2
+We can’t be too careful about our health.
+
+S:NP[We] V:2:助動詞つき[can’t be] C:ADJP[too careful] M:PP:対象>careful[about our health].
+We pron 私たちは
+ca aux 〜でき
+n’t adv ない
+be v 〜である
+too adv 〜すぎる >careful
+careful adj 注意深い
+about prep 〜について
+our pron 私たちの
+health n 健康
+P22 ca..careful いくら注意してもしすぎることはない
+
+## P22-3
+I cannot thank you too much for your help.
+
+S:NP[I] V:3:助動詞つき[cannot thank] O:NP[you] M:ADVP:程度>thank[too much] M:PP:理由>thank[for your help].
+I pron 私は
+cannot aux 〜できない
+thank v 感謝する
+you pron あなたに
+too adv 〜すぎる >much
+much adv 多く
+for prep 〜に対して
+your pron あなたの
+help n 助け
+P22 cannot..much いくら感謝してもしきれない
+
+## P23-1
+The fact that she lied hurt me deeply.
+
+S:NP[The fact AP:NCL>fact[J[that] S:NP[she] V:1:過去[lied]]] V:3:過去[hurt] O:NP[me] M:ADVP:程度>hurt[deeply].
+The art その
+fact n 事実が
+that conj 〜という
+she pron 彼女が
+lied v うそをついた
+hurt v 傷つけた
+me pron 私を
+deeply adv 深く
+P23 fact..lied 彼女がうそをついたという事実
+P24 The..deeply 彼女がうそをついたせいで、私は深く傷ついた
+
+## P23-2
+There is no proof that he stole the money.
+
+M:ADVP:場所>is[There] V:1:現在[is] S:NP[no proof AP:NCL>proof[J[that] S:NP[he] V:3:過去[stole] O:NP[the money]]].
+There adv (訳さない)
+is v ある
+no adj 1つも〜ない >proof
+proof n 証拠が
+that conj 〜という
+he pron 彼が
+stole v 盗んだ
+the art その
+money n お金を
+P23 proof..money 彼がそのお金を盗んだという証拠
+
+## P23-3
+I had a feeling that something was wrong.
+
+S:NP[I] V:3:過去[had] O:NP[a feeling AP:NCL>feeling[J[that] S:NP[something] V:2:過去[was] C:ADJP[wrong]]].
+I pron 私は
+had v 持った
+a art 1つの
+feeling n 感じを
+that conj 〜という
+something pron 何かが
+was v 〜だった
+wrong adj おかしい
+P23 feeling..wrong 何かがおかしいという感じ
+
+## P24-1
+This medicine will make you feel better.
+
+S:NP[This medicine] V:5:未来[will make] O:NP[you] C:INF[V:2[feel] C:ADJP[better]].
+This adj この >medicine
+medicine n 薬は
+will aux 〜するだろう
+make v 〜させる
+you pron あなたを
+feel v 感じる
+better adj より良い
+P19 make..better あなたの気分を良くさせる
+P24 This..better この薬のおかげで、気分が良くなる
+
+## P24-2
+The scholarship enabled him to study abroad.
+
+S:NP[The scholarship] V:5:過去[enabled] O:NP[him] C:INF[V:1[to study] M:ADVP:場所>study[abroad]].
+The art その
+scholarship n 奨学金が
+enabled v 可能にした
+him pron 彼に
+to to 〜すること
+study v 勉強する
+abroad adv 外国で
+P24 The..abroad 奨学金のおかげで、彼は留学できた
+
+## P24-3
+What brought you to Japan?
+
+S:NP[What] V:3:過去[brought] O:NP[you] M:PP:場所>brought[to Japan]?
+What wh 何が
+brought v 連れてきた
+you pron あなたを
+to prep 〜へ
+Japan n 日本
+P24 What..Japan どうして日本に来たのですか

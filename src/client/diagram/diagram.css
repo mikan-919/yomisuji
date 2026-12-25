@@ -1,0 +1,314 @@
+/* 図。文を 1 行に置き、括弧を外側から順に下へ重ねる。色は括弧の働きだけに使う */
+
+/* ページ全体の button の見た目が混ざらないように、.dg を重ねて強くする */
+.dg.dg {
+  --dg-word: 1.125rem;
+  --dg-main: 0.8125rem;
+  --dg-small: 0.75rem;
+  --dg-radius: 6px;
+  /* 白黒の塗り。--tint では濃くて、灰色の文字が読みにくくなる */
+  --dg-plain: 9%;
+
+  container-type: inline-size;
+  width: 100%;
+  margin: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 12px;
+  scrollbar-width: thin;
+  outline: none;
+  color: var(--fg);
+
+  /* 左右の余白はページに合わせる。最初の括弧の線が、本文の左端にそろう */
+  .dg-grid {
+    isolation: isolate;
+    display: grid;
+    width: max-content;
+    padding: 4px calc(var(--gutter, 16px) - 5.5px) 6px;
+    white-space: nowrap;
+  }
+
+  [data-color] {
+    --t: var(--tint);
+  }
+  [data-color="noun"] {
+    --c: var(--noun);
+  }
+  [data-color="adj"] {
+    --c: var(--adj);
+  }
+  [data-color="adv"] {
+    --c: var(--adv);
+  }
+  [data-color="verb"] {
+    --c: var(--verb);
+    --t: var(--dg-plain);
+  }
+
+  .dg-word,
+  .dg-bracket {
+    all: unset;
+    box-sizing: border-box;
+    position: relative;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* --- 語と意味 --- */
+
+  .dg-word {
+    grid-row: 1;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .dg-face {
+    position: relative;
+    padding: 3px 7px;
+  }
+
+  .dg-text,
+  .dg-gloss,
+  .dg-main,
+  .dg-sub {
+    display: block;
+  }
+
+  .dg-text {
+    font-size: var(--dg-word);
+    line-height: 1.4;
+  }
+
+  .dg-gloss {
+    min-height: 1.4em;
+    font-size: var(--dg-small);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  /* do と n’t は列が別でも、くっつけて 1 語に見せる */
+  .dg-word[data-join="next"] {
+    justify-content: end;
+    text-align: right;
+  }
+  .dg-word[data-join="prev"] {
+    justify-content: start;
+    text-align: left;
+  }
+  .dg-word:is([data-join="next"], [data-join="both"]) .dg-face {
+    padding-right: 0;
+  }
+  .dg-word:is([data-join="prev"], [data-join="both"]) .dg-face {
+    padding-left: 0;
+  }
+  /* should|n’t|’ve の真ん中の意味は、語の幅からはみ出してよい */
+  .dg-word[data-join="both"] .dg-gloss {
+    display: flex;
+    justify-content: center;
+    width: 0;
+    min-width: 100%;
+  }
+
+  /* --- 括弧 --- */
+
+  .dg-bracket {
+    align-self: start;
+    margin: 1px;
+    padding: 3px 3px 2px;
+    border: 1.5px solid transparent;
+    border-radius: var(--dg-radius);
+  }
+
+  /* 線と、上を向いた両端 */
+  .dg-bracket::before {
+    content: "";
+    display: block;
+    height: 7px;
+    margin-bottom: 2px;
+    border: solid var(--c);
+    border-width: 0 2px 2px;
+  }
+  .dg-bracket[data-changed]::before {
+    height: 9px;
+    margin-top: -2px;
+    border-width: 0 3px 4px;
+  }
+
+  /* 画面より長い括弧の札は、見えている範囲の中央に置く。高さは、押せる範囲が 40px になる分 */
+  .dg-hold {
+    display: block;
+    position: sticky;
+    left: 0;
+    max-width: 100cqi;
+    min-height: 23px;
+  }
+  .dg-label {
+    display: block;
+    position: sticky;
+    right: 8px;
+    left: 8px;
+    width: max-content;
+    max-width: min(100cqi - 24px, 20rem);
+    margin-inline: auto;
+    padding-inline: 4px;
+    text-align: center;
+  }
+
+  .dg-main {
+    font-size: var(--dg-main);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  /* 折り返すのは、かかり先がとても長いときだけ */
+  .dg-sub {
+    font-size: var(--dg-small);
+    line-height: 1.3;
+    white-space: normal;
+    color: var(--muted);
+  }
+
+  /* つながりの番号 */
+  .dg-no {
+    display: inline-grid;
+    place-items: center;
+    width: 1.4em;
+    height: 1.4em;
+    margin-left: 0.5em;
+    border: 1px solid;
+    border-radius: 50%;
+    font-size: 0.625rem;
+    font-weight: 400;
+    line-height: 1;
+    vertical-align: 0.1em;
+  }
+  .dg-text .dg-no {
+    margin-inline: 1px;
+    vertical-align: 0.8em;
+  }
+  .dg-no[data-active] {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  /* 内側がまだ閉じている印 */
+  .dg-more {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin: 0 2px 3px 7px;
+    border: solid var(--muted);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+
+  /* --- 選んだものと、結びついているところ --- */
+
+  .dg-face::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border: 1.5px solid transparent;
+    border-radius: var(--dg-radius);
+  }
+  /* 1 語に見せる切れ目には、枠の線を引かない */
+  .dg-word[data-join="next"] .dg-face::before {
+    right: 0;
+    border-right: 0;
+    border-radius: var(--dg-radius) 0 0 var(--dg-radius);
+    clip-path: inset(-4px 0 -4px -4px);
+  }
+  .dg-word[data-join="prev"] .dg-face::before {
+    left: 0;
+    border-left: 0;
+    border-radius: 0 var(--dg-radius) var(--dg-radius) 0;
+    clip-path: inset(-4px -4px -4px 0);
+  }
+  .dg-word[data-join="both"] .dg-face::before {
+    inset-inline: 0;
+    border-inline: 0;
+    border-radius: 0;
+    clip-path: inset(-4px 0);
+  }
+
+  @media (hover: hover) {
+    .dg-word:hover .dg-face::before,
+    .dg-bracket:hover {
+      background: var(--soft);
+    }
+  }
+
+  .dg-word:is([data-tint], [aria-pressed="true"]) .dg-face::before,
+  .dg-word[data-run]::before,
+  .dg-bracket:is([data-tint], [aria-pressed="true"]) {
+    background: color-mix(in srgb, var(--c) var(--t), transparent);
+  }
+
+  .dg-word[aria-pressed="true"] .dg-face::before,
+  .dg-bracket[aria-pressed="true"] {
+    border-color: var(--c);
+  }
+
+  /* 並んだ語句にかかるときは、語のあいだも続けて塗る */
+  .dg-word[data-run] .dg-face::before {
+    background: none;
+  }
+  .dg-word[data-run]::before {
+    content: "";
+    position: absolute;
+    inset: 1px 0;
+    z-index: -1;
+  }
+  .dg-word[data-run="first"]::before {
+    left: 1px;
+    border-radius: var(--dg-radius) 0 0 var(--dg-radius);
+  }
+  .dg-word[data-run="last"]::before {
+    right: 1px;
+    border-radius: 0 var(--dg-radius) var(--dg-radius) 0;
+  }
+
+  .dg-word:focus-visible .dg-face::before,
+  .dg-bracket:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+
+  /* --- 読み直し中 --- */
+
+  &[data-faded] .dg-bracket::before {
+    opacity: 0.35;
+  }
+  &[data-faded] .dg-main {
+    color: var(--muted);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    --dg-plain: 15%;
+  }
+
+  /* PC の大きな画面 */
+  @media (min-width: 64rem) and (min-height: 40rem) {
+    --dg-word: 1.25rem;
+    --dg-main: 0.875rem;
+    --dg-small: 0.8125rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+
+    .dg-bracket {
+      animation: dg-in 0.16s ease-out;
+    }
+  }
+}
+
+@keyframes dg-in {
+  from {
+    opacity: 0;
+  }
+}

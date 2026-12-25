@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "yomisuji",
+  "main": "src/server/index.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/s/*"]
+  },
+  "ai": { "binding": "AI", "remote": true },
+  // 期限の過ぎたものを、日本時間の朝 3 時 17 分に消す
+  "triggers": { "crons": ["17 18 * * *"] },
+  // リクエストごとの自動の記録には IP アドレスが入るので、残さない
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+  "d1_databases": [{ "binding": "DB", "database_name": "yomisuji", "migrations_dir": "migrations" }]
+}
