@@ -50,7 +50,7 @@ ${r.message}
 ## R-${r.id}
 ${r.text}
 
-${writeAnalysis(tokens, analysis, { style: 'nested' })}
+${writeAnalysis(tokens, analysis)}
 `)
   }
   console.log(`${reports.length} 件`)

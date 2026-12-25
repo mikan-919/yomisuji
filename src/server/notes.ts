@@ -2,8 +2,8 @@
 import type { ErrorCode, NoteEvent } from '../shared/events'
 import { noteTargets, readNote, unknownTerms } from '../shared/notes'
 import type { Analysis, NoteKey, Notes } from '../shared/types'
-import { ask, ModelError, type Runner } from './ask'
-import { costOf, MAIN, type Model, type Tokens } from './models'
+import { ask, ModelError, type Runner, type Used } from './ask'
+import { MAIN, type Model } from './models'
 import { NOTES_PROMPT, notesInput } from './prompt'
 
 export type Explained = {
@@ -11,6 +11,7 @@ export type Explained = {
   notes: Notes | null
   /** 書けなかった番号 */
   missing: NoteKey[]
+  /** 使ったニューロン */
   cost: number
   error: Extract<ErrorCode, 'busy' | 'failed'> | 'quota' | null
 }
@@ -24,7 +25,7 @@ export async function explain(
   const targets = noteTargets(analysis)
   const wanted = new Set<string>(targets.map((t) => t.key))
   const notes: Notes = { notes: {}, translation: null }
-  const used: Tokens = { input: 0, output: 0 }
+  const used: Used = { neurons: 0 }
   let error: Explained['error'] = null
   try {
     const messages = [
@@ -55,7 +56,7 @@ export async function explain(
   return {
     notes: error === null && enough ? notes : null,
     missing,
-    cost: costOf(model, used),
+    cost: used.neurons,
     error: error ?? (enough ? null : 'failed'),
   }
 }

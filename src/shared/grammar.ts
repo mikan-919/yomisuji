@@ -302,7 +302,13 @@ export const PRINCIPLE_CONFLICTS = [
 ] as const
 
 /** 括弧の付け方。details は迷いやすいところの決まり */
-export const RULES = [
+export const RULES: readonly {
+  text: string
+  /** モデルが括弧を付けるときに守ること */
+  details: readonly string[]
+  /** できた括弧から、コードが決めること。モデルには伝えない */
+  derived?: readonly string[]
+}[] = [
   {
     text: 'いちばん外側の段は主節の骨組みで、すべての語がどれか 1 つの括弧に入る。',
     details: [
@@ -318,10 +324,10 @@ export const RULES = [
       'to は V′ に入れる。in order to と so as to も同じ。to cook のように中身が動詞だけでも、V′ を付ける。',
       '1 語だけの括弧の中には、括弧を作らない。',
       '疑問詞と関係詞には、節の中での役割(S′・O′・C′・M′)を付ける。接続詞は「つなぎ」にする。',
-      'もう 1 つ内側の節やまとまりでは、S″ のように印を増やす。',
       '動名詞や分詞の前にある意味上の主語(his smoking の his、The sun having set の The sun)は、S′ として中に入れる。不定詞の for 〜 も中に入れ、M の前置詞句にする。',
       '引用符の中の文は、名詞節として O にする。',
     ],
+    derived: ['もう 1 つ内側の節やまとまりでは、S″ のように印を増やす。'],
   },
   {
     text: '名詞句の中は、後ろからかかる句や節だけを括弧にする。冠詞と形容詞は語のまま残す。',
@@ -339,24 +345,33 @@ export const RULES = [
       '助動詞と動詞のあいだにはさまった副詞も入れる(has never been)。動詞の前に置いただけの副詞(I still use it)は、別の M にする。',
       'be going to、be able to、have to、used to、had better、be about to、ought to は助動詞と同じに扱い、後ろの動詞までを 1 つの V にする。go shopping も 1 つの V にする。',
       '動詞と組になる副詞は V に入れる(get up、take off)。',
-      '疑問文や倒置で助動詞が離れたとき、turn the light off のように副詞が離れたときは、V を 2 つに分けて「離れた動詞」で結ぶ。文型と時制は、意味の中心になる動詞のほうにだけ書く。',
+      '疑問文や倒置で助動詞が離れたとき、turn the light off のように副詞が離れたときは、V を 2 つに分ける。',
       'be + 過去分詞は、動作を受けていれば受動態の V にする。interested や tired のように状態を表す形容詞なら、V と C に分ける。',
       'want to do や begin to do は、V と、O の不定詞句に分ける。seem to do や happen to do は V と C の不定詞句、keep doing は V と C の分詞句に分ける。',
+    ],
+    derived: [
+      '2 つに分けた V は「離れた動詞」で結び、文型と時制は、意味の中心になる動詞のほうにだけ書く。',
     ],
   },
   {
     text: '後ろに名詞が残っていない前置詞は、動詞のまとまりに入れる。the house I live in では、live in が V′ になる。',
     details: [
-      '前置詞を入れた V は、目的語を取る動詞とみなす。目的語が括弧の外にあれば、その語を示す。',
       '前置詞の後ろに名詞があるときは、熟語でも前置詞句にする。look after the baby は、look と after the baby に分ける。',
+    ],
+    derived: [
+      '前置詞を入れた V は、目的語を取る動詞とみなす。目的語が括弧の外にあれば、その語を示す。',
     ],
   },
   {
     text: '並ぶ語句は、役割が同じなら 1 つの括弧に入れて中で分ける。He washed and dried the dishes. の V は 1 つ。',
     details: [
-      '中で分けた括弧には、つなぎと V のほかは役割を付けない。文型と時制は、外側の V にだけ書く。',
+      '中で分けた括弧には、つなぎと V のほかは役割を付けない。',
       '主語が同じで、動詞ごとに O・C・M が違うときは、まとめずに同じ段へ並べる。He opened the door and left. は、S・V・O・つなぎ・V の順になる。',
-      'both 〜 and、either 〜 or、not only 〜 but also、not 〜 but は、どちらの語も「つなぎ」の括弧にして「組になる語」で結ぶ。',
+      'both 〜 and、either 〜 or、not only 〜 but also、not 〜 but は、どちらの語も「つなぎ」の括弧にする。',
+    ],
+    derived: [
+      '文型と時制は、外側の V にだけ書く。',
+      'both と and のように 2 つでひと組の語は、「組になる語」で結ぶ。',
     ],
   },
   {
@@ -376,12 +391,10 @@ export const RULES = [
   },
   {
     text: '省略された語は書き足さない。「that が省略されている」と解説で書く。',
-    details: [
-      'when driving のように主語と be が省略されたものも、副詞節とする。',
-      '省略のために O や C が足りない動詞には、文型を書かない。',
-    ],
+    details: ['when driving のように主語と be が省略されたものも、副詞節とする。'],
+    derived: ['付加疑問の did のように、続きが省略された動詞には、文型を書かない。'],
   },
-] as const
+]
 
 /** 働きの決め方 */
 export const FUNC_RULES = [

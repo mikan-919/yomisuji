@@ -1,7 +1,17 @@
 /** 解説の対象と、言語モデルが書いた解説の確かめ */
 import { bracketSentence, inReadingOrder, textOf, wordSentence } from './describe'
-import { FUNCS, KINDS, LINK_TYPES, POS, ROLES, SENSES, SENTENCE_PATTERNS, TENSES } from './grammar'
-import type { Analysis, Bracket, NoteKey, Notes, Reading, Word } from './types'
+import {
+  FUNCS,
+  KINDS,
+  LINK_TYPES,
+  POS,
+  patternOf,
+  ROLES,
+  SENSES,
+  SENTENCE_PATTERNS,
+  TENSES,
+} from './grammar'
+import type { Analysis, Bracket, Hit, NoteKey, Notes, Reading, Word } from './types'
 
 /** 1 つの解説に使える字数 */
 export const NOTE_MAX = 60
@@ -35,10 +45,18 @@ export function wordKey({ readings }: Analysis, reading: number, w: Word): NoteK
   return reading === 0 || readings[0]?.words.some((a) => sameWord(a, w)) ? `w${w.i}` : `2w${w.i}`
 }
 
+export function hitKey({ readings }: Analysis, reading: number, hit: Hit): NoteKey {
+  const [first, ...others] = readings
+  const same = first?.hits.findIndex((h) => h.id === hit.id && h.from === hit.from) ?? -1
+  return reading === 0 || same >= 0
+    ? `p${same + 1}`
+    : `2p${(others[0]?.hits.indexOf(hit) ?? 0) + 1}`
+}
+
 /** 解説を書く対象。fixed は、コードが書く決まった部分 */
 export type NoteTarget = { key: NoteKey; text: string; fixed: string }
 
-/** 括弧を外側から順に、そのあと語を左から順に並べる。読み 2 は、読み 1 と違うところだけ */
+/** 括弧を外側から順に、語を左から順に、最後に典型構文を並べる。読み 2 は、読み 1 と違うところだけ */
 export function noteTargets(analysis: Analysis): NoteTarget[] {
   const { tokens, readings } = analysis
   const out = new Map<NoteKey, NoteTarget>()
@@ -59,6 +77,13 @@ export function noteTargets(analysis: Analysis): NoteTarget[] {
         tokens[w.i]?.text ?? '',
         `${wordSentence(tokens, reading, w)}意味は「${w.gloss}」。`,
       )
+  // 例文では、構文の意味を先に書いてある
+  for (const [n, reading] of readings.entries())
+    for (const h of reading.hits) {
+      if (h.id === '熟語' || h.meaning !== '') continue
+      const { form, meaning } = patternOf(h.id)
+      add(hitKey(analysis, n, h), textOf(tokens, h.from, h.to), `${form}。${meaning}。`)
+    }
   return [...out.values()]
 }
 
@@ -106,7 +131,7 @@ export const unknownTerms = (text: string): string[] =>
 
 /** 「b3 解説」「T 訳」の 1 行を読む。形が違えば null */
 export function readNote(line: string): { key: NoteKey | 'T'; text: string } | null {
-  const m = line.trim().match(/^[-*・\s]*(2?[bw]\d+|T)\s*[:：=]?\s+(.+)$/)
+  const m = line.trim().match(/^[-*・\s]*(2?[bwp]\d+|T)\s*[:：=]?\s+(.+)$/)
   if (!m?.[1] || !m[2]) return null
   return { key: m[1] as NoteKey | 'T', text: plainTerms(m[2].trim()) }
 }

@@ -17,12 +17,19 @@ export function fakeAi(...answers: (string | Error)[]) {
   return { run, calls }
 }
 
-/** 答えを数文字ずつに切って、SSE の形で流す。行や文字の途中でも切れるようにする */
+/**
+ * 答えを数文字ずつに切って、SSE の形で流す。行や文字の途中でも切れるようにする。
+ * 使った量は、指示を読んだ分の 60 が最初に、続きが届くたびに少しずつ、合計の 80 が最後に届く
+ */
 function sse(answer: string): ReadableStream<Uint8Array> {
   const parts = answer.match(/[\s\S]{1,7}/g) ?? []
   const events = [
-    ...parts.map((content) => ({ choices: [{ delta: { content } }] })),
-    { choices: [], usage: { prompt_tokens: 1000, completion_tokens: 100 } },
+    { choices: [{ delta: { role: 'assistant', content: '' } }], usage: { neurons: 60 } },
+    ...parts.map((content) => ({
+      choices: [{ delta: { content } }],
+      usage: { neurons: 20 / parts.length },
+    })),
+    { response: '', usage: { neurons: 80 } },
   ]
   const text = `${events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join('')}data: [DONE]\n\n`
   const bytes = new TextEncoder().encode(text)

@@ -8,7 +8,7 @@ import {
   roleOf,
   sentencePattern,
 } from './grammar'
-import { ancestorsOf, childrenOf, headOf, isCoordinated, primesOf, wordIndexes } from './tree'
+import { childrenOf, headOf, innermostAt, isCoordinated, primesOf, wordIndexes } from './tree'
 import type { Bracket, Link, Reading, Token, Word } from './types'
 
 /** 範囲の英文。前後の句読点は落とす */
@@ -193,7 +193,7 @@ export function wordSentence(tokens: readonly Token[], reading: Reading, w: Word
     .flatMap((l) => l.parts.filter(([a]) => a !== w.i))
     .map(([a, b]) => textOf(tokens, a, b))
   if (pair.length > 0) out.push(`${pair.join('、')} と組になる。`)
-  const around = innermostAt(reading, w.i)
+  const around = innermostAt(reading.brackets, w.i)
   if (around && wordIndexes(tokens, around.from, around.to).length > 1)
     out.push(placeInBracket(tokens, reading, w, around))
   return out.join('')
@@ -219,12 +219,6 @@ function placeInBracket(
     if (head && before.length > 0) return `前置詞 ${before.join(' ')} の目的語。`
   }
   return `${name}の${head ? '中心' : '中'}の語。`
-}
-
-/** 語を含む、いちばん内側の括弧 */
-export function innermostAt({ brackets }: Reading, word: number): Bracket | undefined {
-  const around = brackets.filter((b) => b.from <= word && word <= b.to)
-  return around.sort((a, b) => ancestorsOf(brackets, b).length - ancestorsOf(brackets, a).length)[0]
 }
 
 /** やさしい言い方。役割と、種類と働きの 2 つを言う */

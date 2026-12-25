@@ -9,11 +9,14 @@ export function Patterns({
   sentence,
   tokens,
   hits,
+  meaningOf,
   onExample,
 }: {
   sentence: string
   tokens: Token[]
   hits: Hit[]
+  /** この文での意味。解説と一緒に届くまでは undefined */
+  meaningOf: (hit: Hit) => string | undefined
   onExample: (id: string) => void
 }): ReactNode {
   return (
@@ -29,13 +32,13 @@ export function Patterns({
               <p>{hit.meaning}</p>
             </div>
           )
-        const { id, form, gist, spot } = patternOf(hit.id)
+        const { id, form, gist, meaning, spot } = patternOf(hit.id)
         return (
           <div className="card" key={key}>
             <h2>
               {id} {form} → {gist}
             </h2>
-            <p>{hit.meaning}</p>
+            <p>{meaningOf(hit) ?? meaning}</p>
             <p className="muted">{spot}。</p>
             <Examples id={id} except={sentence} onExample={onExample} />
           </div>

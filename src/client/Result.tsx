@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { sentenceLine } from '../shared/describe'
 import { FUNCS, RULES_VERSION } from '../shared/grammar'
-import { changedBrackets } from '../shared/notes'
+import { changedBrackets, hitKey } from '../shared/notes'
 import { Diagram, type Selection } from './diagram'
 import { Explanation } from './Explanation'
 import { canRetry, errorText } from './messages'
@@ -134,6 +134,7 @@ export function Result({
             sentence={session.sentence}
             hits={reading.hits}
             tokens={tokens}
+            meaningOf={(hit) => hit.meaning || notes.notes[hitKey(analysis, n, hit)]}
             onExample={onExample}
           />
         )}

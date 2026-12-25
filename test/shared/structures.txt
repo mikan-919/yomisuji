@@ -26,7 +26,7 @@ you pron あなたは
 ## there
 There is a book on the desk.
 
-M:ADVP>is[There] V:1:現在[is] S:NP[a book] M:PP:場所>is[on the desk].
+M:ADVP:場所>is[There] V:1:現在[is] S:NP[a book] M:PP:場所>is[on the desk].
 There adv そこに
 is v 〜がある
 a art 1冊の
@@ -134,6 +134,7 @@ me pron 私
 to to 〜すること
 be v 〜である
 patient adj がまん強い
+P04 It..patient 私には、がまん強くいるのは難しい
 
 ## compare
 She runs as fast as her brother does.
@@ -182,6 +183,8 @@ which rel そのことが
 made v 〜にした
 me pron 私を
 angry adj 怒った
+P18 which..angry そしてそのことが私を怒らせた
+P24 which..angry そのせいで私は腹が立った
 
 ## being
 Being rich is not everything.
@@ -192,6 +195,7 @@ rich adj 裕福な
 is v 〜だ
 not adv 〜ではない
 everything pron すべて
+P21 not..everything すべてだとは限らない
 
 ## long
 The scientist who discovered the planet said that it was larger than Earth, adding that the team would continue to watch it until they could find out whether it had water on its surface.

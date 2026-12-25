@@ -1,6 +1,7 @@
-import { type Kind, SKELETON_KINDS } from './grammar'
+import { isPassive, type Kind, SKELETON_KINDS } from './grammar'
 import { isPunct, keyOf } from './tokenize'
 import type { Bracket, Token, Word } from './types'
+import { onlyAuxiliaries } from './verbs'
 
 /** 同じ段の括弧を、文の左から順に返す */
 export const childrenOf = (brackets: readonly Bracket[], parent: number | null): Bracket[] =>
@@ -45,6 +46,12 @@ export function primesOf(brackets: readonly Bracket[], b: Bracket): string {
   return '⁗'.repeat(Math.floor(depth / 4)) + PRIMES[depth % 4]
 }
 
+/** 語を含む、いちばん内側の括弧 */
+export function innermostAt(brackets: readonly Bracket[], word: number): Bracket | undefined {
+  const around = brackets.filter((b) => b.from <= word && word <= b.to)
+  return around.sort((a, b) => ancestorsOf(brackets, b).length - ancestorsOf(brackets, a).length)[0]
+}
+
 /** 句読点を除いた語の番号 */
 export function wordIndexes(tokens: readonly Token[], from: number, to: number): number[] {
   return tokens.filter((t) => t.i >= from && t.i <= to && !isPunct(t)).map((t) => t.i)
@@ -53,7 +60,11 @@ export function wordIndexes(tokens: readonly Token[], from: number, to: number):
 /** つなぎで並べた括弧(Tom and Mary)かどうか */
 export const isCoordinated = (brackets: readonly Bracket[], b: Bracket): boolean => {
   const inner = childrenOf(brackets, b.id)
-  return inner.some((c) => c.kind === 'つなぎ') && inner.some((c) => c.kind === b.kind)
+  return (
+    inner.some((c) => c.kind === 'つなぎ') &&
+    inner.some((c) => c.kind === b.kind) &&
+    inner.every((c) => c.kind === 'つなぎ' || c.kind === b.kind)
+  )
 }
 
 /**
@@ -120,4 +131,55 @@ export function mainVerbOf(
     return !/..ly$/.test(key) || LY_VERBS.has(key)
   })
   return rest.at(-1) ?? inside[0] ?? null
+}
+
+/** 1 つの動詞。main が文型と時制を持ち、parts には離れた助動詞や副詞も入る */
+export type VerbGroup = { main: Bracket; parts: Bracket[] }
+
+/** 同じ段の V を、離れていても 1 つの動詞になるものどうしでまとめる */
+export function verbGroups(tokens: readonly Token[], level: readonly Bracket[]): VerbGroup[] {
+  const textsOf = (b: Bracket) => tokens.slice(b.from, b.to + 1).map((t) => t.text)
+  const groups: VerbGroup[] = []
+  /** 疑問文や倒置で前に出た助動詞。Did you see it? の Did */
+  let ahead: Bracket[] = []
+  for (const [n, b] of level.entries()) {
+    if (b.role !== 'V') continue
+    const last = groups.at(-1)
+    if (last && textsOf(b).every((t) => PARTICLES.has(keyOf(t)))) {
+      last.parts.push(b)
+      continue
+    }
+    const next = level.findIndex((x, m) => m > n && x.role === 'V')
+    const between = level.slice(n + 1, Math.max(n + 1, next))
+    if (
+      next > 0 &&
+      onlyAuxiliaries(textsOf(b)) &&
+      between.some((x) => x.role === 'S') &&
+      between.every((x) => x.role !== 'つなぎ')
+    )
+      ahead.push(b)
+    else {
+      groups.push({ main: b, parts: [...ahead, b] })
+      ahead = []
+    }
+  }
+  return groups
+}
+
+/** 動詞の O と C の数。受動態は O を 1 つ足し、括弧の外の目的語も数える */
+export function countObjects(
+  tokens: readonly Token[],
+  level: readonly Bracket[],
+  v: Bracket,
+): { o: number; c: number } {
+  const objects = level.filter((b) => b.role === 'O')
+  const isIt = (b: Bracket) =>
+    wordIndexes(tokens, b.from, b.to)
+      .map((i) => keyOf(tokens[i]?.text ?? ''))
+      .join() === 'it'
+  // 形式目的語の it と、それが指す不定詞句や名詞節は、合わせて 1 つと数える
+  const formal = objects.length > 1 && objects.some(isIt) && level.some((b) => b.role === 'C')
+  const o =
+    objects.length - (formal ? 1 : 0) + (v.objectAt === null ? 0 : 1) + (isPassive(v.sense) ? 1 : 0)
+  return { o, c: level.filter((b) => b.role === 'C').length }
 }

@@ -1,5 +1,5 @@
 /** サーバーから画面へ、1 行に 1 つずつ JSON で送るもの */
-import type { ReaderEvent } from './format'
+import type { ReaderEvent } from './sketch'
 import type { InputProblem } from './tokenize'
 import type { Analysis, NoteKey, Notes, Token } from './types'
 

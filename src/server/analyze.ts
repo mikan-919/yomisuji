@@ -1,12 +1,12 @@
 /** 構造の解析。答えを読みながら検査し、落ちたら上位のモデルで 1 回だけ作り直す */
-import { checkAnalysis, checkBracket, checkHit, checkWord } from '../shared/check'
+import { checkAnalysis, checkStructure, checkWord } from '../shared/check'
 import type { AnalyzeEvent } from '../shared/events'
-import { AnalysisReader, type ReaderEvent } from '../shared/format'
 import { RULES_VERSION } from '../shared/grammar'
+import { type ReaderEvent, SketchReader } from '../shared/sketch'
 import type { Analysis, Issue, Token } from '../shared/types'
-import { ask, ModelError, type Runner } from './ask'
-import { costOf, MAIN, type Model, STRONG, type Tokens } from './models'
-import { retryInput, STRUCTURE_PROMPT, structureInput } from './prompt'
+import { ask, ModelError, type Runner, type Used } from './ask'
+import { MAIN, type Model, STRONG } from './models'
+import { structureMessages } from './prompt'
 
 export type Send = (event: AnalyzeEvent) => void
 
@@ -18,77 +18,72 @@ export type Attempt = {
   refused: boolean
 }
 
-/** モデルを 1 回呼ぶ。使ったトークンの数は、途中で失敗しても tokens に残る */
+/** モデルを 1 回呼ぶ。使った量は、途中で失敗しても used に残る */
 export async function attempt(
   ai: Runner,
   model: Model,
   tokens: Token[],
   previous: Issue[],
   send: Send,
-  used: Tokens,
+  used: Used,
 ): Promise<Attempt> {
-  const reader = new AnalysisReader(tokens)
-  const messages = [
-    { role: 'system' as const, content: STRUCTURE_PROMPT },
-    {
-      role: 'user' as const,
-      content: previous.length === 0 ? structureInput(tokens) : retryInput(tokens, previous),
-    },
-  ]
-  for await (const line of ask(ai, model, messages, used)) {
-    const events = reader.push(line)
-    if (reader.refused) return { analysis: null, issues: [], refused: true }
-    const issues = [...reader.issues, ...events.flatMap((e) => checkEvent(reader, e))]
-    if (issues.length > 0) return { analysis: null, issues, refused: false }
+  const reader = new SketchReader(tokens)
+  const pass = (events: ReaderEvent[]) => {
     for (const e of events) if (e.type !== 'refused') send(e)
   }
-  for (const e of reader.finish()) if (e.type !== 'refused') send(e)
-
+  for await (const line of ask(ai, model, structureMessages(tokens, previous), used)) {
+    const events = reader.push(line)
+    if (reader.refused) return { analysis: null, issues: [], refused: true }
+    // 構造は 1 行で届くので、画面に出す前に全部調べられる
+    const [first] = reader.readings
+    const isStructure = events.some((e) => e.type === 'bracket')
+    const issues = [
+      ...reader.issues,
+      ...(isStructure && first ? checkStructure(tokens, first) : []),
+      ...events.flatMap((e) => (e.type === 'word' ? checkWord(tokens, e.word) : [])),
+    ]
+    if (issues.length > 0) return { analysis: null, issues, refused: false }
+    pass(events)
+  }
+  const rest = reader.finish()
   const { readings, why } = reader
   const analysis: Analysis = { version: RULES_VERSION, tokens, readings, why }
   const issues = [...reader.issues, ...checkAnalysis(analysis)]
-  return { analysis: issues.length === 0 ? analysis : null, issues, refused: false }
-}
-
-/** 届くたびに調べられる検査(1・2・4・5・6・8)。3・7・9 は全部そろってから調べる */
-function checkEvent(reader: AnalysisReader, e: ReaderEvent): Issue[] {
-  if (e.type === 'bracket')
-    return checkBracket(reader.tokens, reader.readings[e.reading]?.brackets ?? [], e.bracket)
-  if (e.type === 'word') return checkWord(reader.tokens, e.word)
-  if (e.type === 'hit') return checkHit(reader.tokens, e.hit)
-  return []
+  if (issues.length > 0) return { analysis: null, issues, refused: false }
+  pass(rest)
+  return { analysis, issues, refused: false }
 }
 
 export type Outcome = {
   analysis: Analysis | null
   model: string
+  /** 使ったニューロン */
   cost: number
   retried: boolean
   /** 解析できなかった理由 */
   error: 'not_english' | 'unreadable' | 'busy' | 'quota' | 'failed' | null
 }
 
-/** 2 つ目のモデルは、1 つ目が検査で落ちたときだけ使う */
+/** モデルを順に試す。2 つ目からは、前のモデルが検査で落ちたときだけ使う */
 export async function analyze(
   ai: Runner,
   tokens: Token[],
   send: Send,
-  [first, second]: readonly [Model, Model] = [MAIN, STRONG],
+  models: readonly Model[] = [MAIN, STRONG],
 ): Promise<Outcome> {
-  let cost = 0
+  const used: Used = { neurons: 0 }
   let issues: Issue[] = []
   let error: Outcome['error'] = null
-  for (const model of [first, second]) {
-    const retried = model === second
+  for (const [n, model] of models.entries()) {
+    const retried = n > 0
     if (retried) send({ type: 'retry' })
-    const used: Tokens = { input: 0, output: 0 }
     try {
       const result = await attempt(ai, model, tokens, issues, send, used)
       if (result.analysis)
         return {
           analysis: result.analysis,
           model: model.id,
-          cost: cost + costOf(model, used),
+          cost: used.neurons,
           retried,
           error: null,
         }
@@ -101,9 +96,9 @@ export async function analyze(
       console.error({ model: model.id, reason: e.reason, message: e.message })
       error = e.reason
     }
-    cost += costOf(model, used)
     // 無料枠はどのモデルでも同じなので、使い切っていたら作り直さない
     if (error === 'not_english' || error === 'quota') break
   }
-  return { analysis: null, model: second.id, cost, retried: true, error }
+  const last = models.at(-1)?.id ?? ''
+  return { analysis: null, model: last, cost: used.neurons, retried: models.length > 1, error }
 }

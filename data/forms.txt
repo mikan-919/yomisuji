@@ -1,0 +1,158 @@
+モデルへの指示に、構造の行だけを見せる手本。よくある形で、patterns.txt と shots.txt にないもの。書き方は src/shared/format.ts を見る。
+
+## kitchen
+She is in the kitchen.
+
+S:NP[She] V:1:現在[is] M:PP:場所>is[in the kitchen].
+
+## health
+My grandfather is in good health.
+
+S:NP[My grandfather] V:2:現在[is] C:PP>grandfather[in good health].
+
+## there
+There is a cat under the table.
+
+M:ADVP:場所>is[There] V:1:現在[is] S:NP[a cat] M:PP:場所>is[under the table].
+
+## want
+He wants to buy a new car next year.
+
+S:NP[He] V:3:現在[wants] O:INF[V:3[to buy] O:NP[a new car] M:NP:時>buy[next year]].
+
+## ask
+I asked him to wait outside.
+
+S:NP[I] V:5:過去[asked] O:NP[him] C:INF[V:1[to wait] M:ADVP:場所>wait[outside]].
+
+## seem
+She seems to know the answer.
+
+S:NP[She] V:2:現在[seems] C:INF[V:3[to know] O:NP[the answer]].
+
+## keep
+They kept talking about the movie.
+
+S:NP[They] V:2:過去[kept] C:PART[V:1[talking] M:PP:対象>talking[about the movie]].
+
+## look-after
+He is looking after his little sister.
+
+S:NP[He] V:1:現在進行[is looking] M:PP:対象>looking[after his little sister].
+
+## interested
+Are you interested in old buildings?
+
+V:2:現在[Are] S:NP[you] C:ADJP[interested] M:PP:対象>interested[in old buildings]?
+
+## what-he-said
+What he said made everyone laugh.
+
+S:NCL[O:NP[What] S:NP[he] V:3:過去[said]] V:5:過去[made] O:NP[everyone] C:INF[laugh].
+P19 made..laugh みんなを笑わせた
+
+## how-to
+Nobody knows how to open this box.
+
+S:NP[Nobody] V:3:現在[knows] O:INF[M:ADVP:手段>open[how] V:3[to open] O:NP[this box]].
+
+## and
+She opened the window and looked down at the street.
+
+S:NP[She] V:3:過去[opened] O:NP[the window] J[and] V:1:過去[looked down] M:PP:対象>looked[at the street].
+
+## two-verbs
+He washed and dried the dishes.
+
+S:NP[He] V:3:過去[V[washed] J[and] V[dried]] O:NP[the dishes].
+
+## two-clauses
+I know that he is busy and that he needs help.
+
+S:NP[I] V:3:現在[know] O:NCL[NCL[J[that] S:NP[he] V:2:現在[is] C:ADJP[busy]] J[and] NCL[J[that] S:NP[he] V:3:現在[needs] O:NP[help]]].
+
+## live-in
+The house I live in was built by my grandfather.
+
+S:NP[The house ADJCL[S:NP[I] V:3:現在@house[live in]]] V:3:過去・受動態[was built] M:PP:動作主>built[by my grandfather].
+
+## that-about
+This is the book that I was talking about.
+
+S:NP[This] V:2:現在[is] C:NP[the book ADJCL[O:NP[that] S:NP[I] V:3:過去進行[was talking about]]].
+
+## write-with
+I have nothing to write with.
+
+S:NP[I] V:3:現在[have] O:NP[nothing INF[V:3@nothing[to write with]]].
+
+## given
+We were given a room with a view of the sea.
+
+S:NP[We] V:4:過去・受動態[were given] O:NP[a room PP>room[with a view PP>view[of the sea]]].
+
+## ken
+My brother Ken lives near the station.
+
+S:NP[My brother AP:NP[Ken]] V:1:現在[lives] M:PP:場所>lives[near the station].
+
+## well
+Well, I do not think so.
+
+INS:ADVP[Well], S:NP[I] V:3:現在[do not think] O:NP[so].
+
+## said
+It is said that the city was once an island.
+
+S:NP#it[It] V:3:現在・受動態[is said] S:NCL#it[J[that] S:NP[the city] V:2:過去[was] M:ADVP:時>was[once] C:NP[an island]].
+P04 It..island その町は昔、島だったと言われている
+
+## tired
+He came home tired.
+
+S:NP[He] V:2:過去[came] M:ADVP:場所>came[home] C:ADJP[tired].
+
+## over-there
+The girl reading a book over there is Emi.
+
+S:NP[The girl PART[V:3[reading] O:NP[a book] M:ADVP:場所>reading[over there]]] V:2:現在[is] C:NP[Emi].
+
+## what-time
+Do you know what time it is?
+
+V#verb[Do] S:NP[you] V:3:現在#verb[know] O:NCL[C:NP[what time] S:NP[it] V:2:現在[is]]?
+
+## without
+She left the room without saying goodbye to us.
+
+S:NP[She] V:3:過去[left] O:NP[the room] M:PP:付帯状況>left[without GER[V:3[saying] O:NP[goodbye] M:PP:相手>saying[to us]]].
+
+## dream
+My dream is to travel around the world.
+
+S:NP[My dream] V:2:現在[is] C:INF:n[V:1[to travel] M:PP:場所>travel[around the world]].
+
+## after
+After he finished his homework, he watched TV for an hour.
+
+M:ADVCL:時[J[After] S:NP[he] V:3:過去[finished] O:NP[his homework]], S:NP[he] V:3:過去[watched] O:NP[TV] M:PP:時>watched[for an hour].
+
+## whose
+The boy whose bike was stolen went straight to the police.
+
+S:NP[The boy ADJCL[S:NP[whose bike] V:3:過去・受動態[was stolen]]] V:1:過去[went] M:ADVP:程度>to[straight] M:PP:場所>went[to the police].
+
+## call-back
+He told me that he would call her back later.
+
+S:NP[He] V:4:過去[told] O:NP[me] O:NCL[J[that] S:NP[he] V:3:助動詞つき#verb[would call] O:NP[her] V#verb[back] M:ADVP:時>call[later]].
+
+## or
+You can go there by bus or by train.
+
+S:NP[You] V:1:助動詞つき[can go] M:ADVP:場所>go[there] M:PP:手段>go[PP[by bus] J[or] PP[by train]].
+
+## however
+However, the plan did not work because of the rain.
+
+M:ADVP:譲歩>main[However], S:NP[the plan] V:1:過去[did not work] M:PP:理由>work[because of the rain].

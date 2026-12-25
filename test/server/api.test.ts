@@ -7,17 +7,24 @@ import { analyses, reports, shares, usage, visitors } from '../../src/server/sch
 import { cleanUp } from '../../src/server/store'
 import { readCorpus } from '../../src/shared/corpus'
 import type { AnalyzeEvent, NoteEvent } from '../../src/shared/events'
-import { writeAnalysis } from '../../src/shared/format'
 import { noteTargets } from '../../src/shared/notes'
+import { writeAnswer } from '../../src/shared/sketch'
 import { analyze, call, eventsOf, fakeAi, migrate } from './fake'
 
 const entry = readCorpus(patterns).find((e) => e.id === 'P01')
 if (!entry) throw new Error('P01 がない')
 const { sentence } = entry
-const good = writeAnalysis(entry.tokens, entry, { style: 'levels' })
-/** 前置詞句のかかり先が、自分の中にある(検査 6) */
-const bad = good.replace('C:PP>people', 'C:PP>power')
-const targets = noteTargets({ version: '', ...entry })
+const good = writeAnswer(entry.tokens, entry)
+/** 主節に V がない(検査 7) */
+const bad = good.replace('V:過去[hit]', 'M:ADVP:様態[hit]')
+const targets = noteTargets({
+  version: '',
+  ...entry,
+  readings: entry.readings.map((r) => ({
+    ...r,
+    hits: r.hits.map((h) => ({ ...h, meaning: '' })),
+  })),
+})
 const notes = `${targets.map((t) => `${t.key} ${t.text}の説明`).join('\n')}\nT 嵐が町を襲った。`
 
 const db = drizzle(env.DB)
@@ -47,7 +54,10 @@ describe('解析', () => {
 
     const [saved] = await analyze(ai, sentence)
     expect(saved).toMatchObject({ type: 'saved', id: idOf(events), notes: null })
-    expect(saved?.type === 'saved' && saved.analysis.readings).toEqual(entry.readings)
+    // 典型構文の、この文での意味は、解説と一緒に届く
+    expect(saved?.type === 'saved' && saved.analysis.readings).toEqual(
+      entry.readings.map((r) => ({ ...r, hits: r.hits.map((h) => ({ ...h, meaning: '' })) })),
+    )
     expect(ai.calls).toHaveLength(1)
     expect(ai.calls[0]?.model).toBe(MAIN.id)
     expect(await db.select().from(usage)).toMatchObject([{ analyses: 1, retries: 0, failures: 0 }])
@@ -55,26 +65,21 @@ describe('解析', () => {
 
   it('空白と引用符の違いは、同じ文とみなす', async () => {
     const ai = fakeAi(
-      'S:NP[I] V:3:現在[do n’t know], M:ADVP:譲歩>main[though].\nI pron 私は\ndo aux 〜する\nn’t adv 〜ない\nknow v 知る\nthough adv でも',
+      'S:NP[I] V[do n’t know], M:ADVP:譲歩[though].\nI pron 私は\ndo aux 〜する\nn’t adv 〜ない\nknow v 知る\nthough adv でも',
     )
     await analyze(ai, "I don't know, though.")
-    expect(await db.select().from(analyses)).toHaveLength(0)
-    const fixed = fakeAi(
-      'S:NP[I] V:1:現在[do n’t know], M:ADVP:譲歩>main[though].\nI pron 私は\ndo aux 〜する\nn’t adv 〜ない\nknow v 知る\nthough adv でも',
-    )
-    await analyze(fixed, "I don't know, though.")
-    const [saved] = await analyze(fixed, ' I  don’t know, though. ')
+    const [saved] = await analyze(ai, ' I  don’t know, though. ')
     expect(saved?.type).toBe('saved')
-    expect(fixed.calls).toHaveLength(1)
+    expect(ai.calls).toHaveLength(1)
   })
 
-  it('検査で落ちたら、落ちた番号を添えて上位のモデルで 1 回だけ作り直す', async () => {
+  it('検査で落ちたら、間違いを添えて 1 回だけ作り直す', async () => {
     const ai = fakeAi(bad, good)
     const events = await analyze(ai, sentence)
     expect(types(events)).toContain('retry')
     expect(last(events)).toEqual({ type: 'done' })
     expect(ai.calls.map((c) => c.model)).toEqual([MAIN.id, STRONG.id])
-    expect(ai.calls[1]?.user).toContain('検査 6')
+    expect(ai.calls[1]?.user).toContain('いちばん外側の段に、V がない')
     expect(await db.select().from(usage)).toMatchObject([{ analyses: 1, retries: 1, failures: 0 }])
   })
 
@@ -84,13 +89,17 @@ describe('解析', () => {
     expect(last(events)).toEqual({ type: 'error', code: 'unreadable' })
     expect(await db.select().from(analyses)).toEqual([])
     expect((await db.select().from(visitors)).map((v) => v.count)).toEqual([0, 0])
-    expect(await db.select().from(usage)).toMatchObject([{ analyses: 0, retries: 1, failures: 1 }])
+    const [today] = await db.select().from(usage)
+    expect(today).toMatchObject({ analyses: 0, retries: 1, failures: 1 })
+    // 途中で読むのをやめても、指示を読ませた分(1 回 60)は 2 回とも数に入る
+    expect(today?.cost).toBeGreaterThan(120)
+    expect(today?.cost).toBeLessThan(160)
   })
 
   it('途中で切れた答えは、検査 3 で落ちる', async () => {
     const ai = fakeAi(good.split('\n').slice(0, 5).join('\n'), good)
     const events = await analyze(ai, sentence)
-    expect(ai.calls[1]?.user).toContain('検査 3')
+    expect(ai.calls[1]?.user).toContain('に意味がない')
     expect(last(events)).toEqual({ type: 'done' })
   })
 

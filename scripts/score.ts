@@ -1,10 +1,12 @@
 /**
  * モデルを、正解の付いた文で採点する。
  *
- *   bun scripts/score.ts run <名前> [--set samples|gold] [--model gemma] [--retry gpt-oss-120b] [--notes]
- *   bun scripts/score.ts show <名前>... [--details]
+ *   bun scripts/score.ts run <名前> [--set dev|gold] [--models gemma,gpt-oss-120b] [--notes]
+ *   bun scripts/score.ts show <名前>... [--details] [--again]
  *
- * samples は典型構文の見本 24 文、gold は採点用の 150 文。
+ * gold は採点用の 150 文、dev はそのうちの 24 文で、指示文を直すときに使う。
+ * models は試す順に並べる。2 つ目からは、前のモデルが検査で落ちたときだけ使う。
+ * again を付けると、保存してある答えを今のコードで読み直して採点する。読む側だけを直したときに使う。
  * run は、1 文ごとの結果を results/<名前>.jsonl に足す。無料枠を使い切って止まったら、
  * 枠が戻ってから同じコマンドを動かすと、残りの文から続ける
  */
@@ -14,14 +16,16 @@ import { analyze } from '../src/server/analyze'
 import { type Runner, readEvents, textOf } from '../src/server/ask'
 import { BUDGET, MAIN, type Model, STRONG } from '../src/server/models'
 import { explain } from '../src/server/notes'
-import { type Entry, readCorpus } from '../src/shared/corpus'
+import { checkAnalysis } from '../src/shared/check'
+import type { Entry } from '../src/shared/corpus'
+import { SketchReader } from '../src/shared/sketch'
 import type { Analysis, Notes } from '../src/shared/types'
 import { differences } from './compare'
 import { gold } from './gold'
 import { add, measure, NOTHING, rates } from './measure'
 import { restRunner } from './rest'
 
-/** 試すモデル。数は、100 万トークンあたりのニューロン */
+/** 試すモデル */
 const MODELS: Record<string, Model> = {
   gemma: MAIN,
   'gpt-oss-120b': STRONG,
@@ -32,16 +36,15 @@ const MODELS: Record<string, Model> = {
     output: 36_400,
     options: { chat_template_kwargs: { enable_thinking: false } },
   },
-  qwen: {
-    id: '@cf/qwen/qwen3-30b-a3b-fp8',
-    input: 4_625,
-    output: 30_475,
-    options: { chat_template_kwargs: { enable_thinking: false } },
-  },
 }
 
+/** 指示文を直すときに見る文。ほかの 126 文は、直した指示文の効き目を確かめるまで見ない */
+const DEV =
+  'P02-2 P03-1 P04-3 P05-3 P07-2 P09-3 P12-3 P14-3 P16-3 P18-2 P19-2 P20-3 P24-2 S1-3 S3-4 S4-3 ' +
+  'PP-02 PP-10 PP-16 LONG-03 LONG-12 LONG-16 ING-05 AMB-2'
+
 const SETS: Record<string, () => Entry[]> = {
-  samples: () => readCorpus(readFileSync('data/patterns.txt', 'utf8')),
+  dev: () => gold().filter((e) => DEV.split(' ').includes(e.id)),
   gold,
 }
 
@@ -92,12 +95,7 @@ async function readCall(call: Uint8Array<ArrayBuffer>[]): Promise<string> {
   return text
 }
 
-async function runOne(
-  ai: Runner,
-  entry: Entry,
-  models: [Model, Model],
-  withNotes: boolean,
-): Promise<Row> {
+async function runOne(ai: Runner, entry: Entry, models: Model[], withNotes: boolean): Promise<Row> {
   const calls: Uint8Array<ArrayBuffer>[][] = []
   const start = performance.now()
   const since = () => Math.round(performance.now() - start)
@@ -118,7 +116,7 @@ async function runOne(
     recording(ai, calls),
     analysis,
     () => {},
-    models[0],
+    models[0] ?? MAIN,
   )
   return {
     ...row,
@@ -127,7 +125,7 @@ async function runOne(
   }
 }
 
-async function run(name: string, set: string, models: [Model, Model], withNotes: boolean) {
+async function run(name: string, set: string, models: Model[], withNotes: boolean) {
   const done = new Set(load(name).map((r) => r.id))
   const waiting = (SETS[set]?.() ?? []).filter((e) => !done.has(e.id))
   console.log(`${name}: ${models.map((m) => m.id).join(' → ')}、残り ${waiting.length} 文`)
@@ -158,14 +156,29 @@ const quantile = (values: number[], at: number): number =>
   [...values].sort((a, b) => a - b)[Math.min(values.length - 1, Math.floor(values.length * at))] ??
   0
 
-function show(name: string, details: boolean) {
+/** 保存してある答えを、今のコードで読み直す。検査に落ちたところで止めた答えには、語の意味がなくてもよい */
+function readAgain(entry: Entry, answers: string[]): Analysis | null {
+  for (const text of answers) {
+    const reader = new SketchReader(entry.tokens)
+    for (const line of text.split('\n')) reader.push(line)
+    reader.finish()
+    const { readings, why, issues } = reader
+    const analysis: Analysis = { version: '', tokens: entry.tokens, readings, why }
+    const found = checkAnalysis(analysis).filter((i) => !i.message.endsWith('に意味がない'))
+    if (issues.length === 0 && found.length === 0) return analysis
+  }
+  return null
+}
+
+function show(name: string, details: boolean, again: boolean) {
   const rows = load(name)
   const answers = new Map(Object.values(SETS).flatMap((set) => set().map((e) => [e.id, e])))
   let total = NOTHING
   for (const row of rows) {
     const entry = answers.get(row.id)
     if (!entry) continue
-    const answer = row.analysis?.readings[0] ?? null
+    const analysis = again ? readAgain(entry, row.answers) : row.analysis
+    const answer = analysis?.readings[0] ?? null
     total = add(total, measure(entry.tokens, entry.readings, answer))
     if (!details) continue
     const lists = entry.readings.map((g) => (answer ? differences(entry.tokens, g, answer) : []))
@@ -199,19 +212,19 @@ function show(name: string, details: boolean) {
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
-    set: { type: 'string', default: 'samples' },
-    model: { type: 'string', default: 'gemma' },
-    retry: { type: 'string', default: 'gpt-oss-120b' },
+    set: { type: 'string', default: 'dev' },
+    models: { type: 'string', default: 'gemma,gpt-oss-120b' },
     notes: { type: 'boolean', default: false },
     details: { type: 'boolean', default: false },
+    again: { type: 'boolean', default: false },
   },
 })
 const [command, ...names] = positionals
-const models = [MODELS[values.model], MODELS[values.retry]]
-if (command === 'run' && names[0] && models[0] && models[1] && SETS[values.set])
-  await run(names[0], values.set, [models[0], models[1]], values.notes)
+const models = values.models.split(',').flatMap((name) => MODELS[name] ?? [])
+if (command === 'run' && names[0] && models.length > 0 && SETS[values.set])
+  await run(names[0], values.set, models, values.notes)
 else if (command === 'show' && names.length > 0)
-  for (const name of names) show(name, values.details)
+  for (const name of names) show(name, values.details, values.again)
 else
   console.log(
     `使い方はこのファイルの先頭にある。モデル: ${Object.keys(MODELS).join('、')}。文: ${Object.keys(SETS).join('、')}`,

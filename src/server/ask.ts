@@ -1,6 +1,6 @@
-import type { Model, Tokens } from './models'
+import { guessCost, type Model } from './models'
 
-export type Message = { role: 'system' | 'user'; content: string }
+export type Message = { role: 'system' | 'user' | 'assistant'; content: string }
 
 /** quota は今日の無料枠を使い切ったとき、busy はモデルが混んでいるとき */
 export class ModelError extends Error {
@@ -21,27 +21,27 @@ export type Runner = {
   ): Promise<unknown>
 }
 
+/** 使った量は、届いた分ずつ choices と一緒に知らされ、最後に合計が choices なしで知らされる */
 type Chunk = {
   response?: string
   choices?: { delta?: { content?: string | null } }[]
-  usage?: { prompt_tokens?: number; completion_tokens?: number } | null
+  usage?: { neurons?: number } | null
 }
 
-/** 使ったトークンの数が返らなかったときに、文字の数から見積もる。日本語と英語が混ざった文での実測 */
-const CHARS_PER_TOKEN = 3
+/** 使ったニューロン。途中で読むのをやめても、そこまでの分が入る */
+export type Used = { neurons: number }
 
-/**
- * モデルに聞いて、答えを 1 行ずつ返す。途中で読むのをやめると、モデルも止まる。
- * 終わるか途中でやめたときに、使ったトークンの数を tokens に入れる
- */
+/** モデルに聞いて、答えを 1 行ずつ返す。途中で読むのをやめると、モデルも止まる */
 export async function* ask(
   ai: Runner,
   model: Model,
   messages: Message[],
-  tokens: Tokens,
+  used: Used,
 ): AsyncGenerator<string> {
-  tokens.input += Math.ceil(messages.reduce((n, m) => n + m.content.length, 0) / CHARS_PER_TOKEN)
-  const guess = { ...tokens }
+  const before = used.neurons
+  const sent = messages.reduce((n, m) => n + m.content.length, 0)
+  let received = 0
+  let told: number | null = null
   let line = ''
   try {
     const answer = await ai.run(
@@ -58,14 +58,12 @@ export async function* ask(
       { extraHeaders: { 'x-session-affinity': 'yomisuji' } },
     )
     for await (const chunk of readEvents(answer as ReadableStream<Uint8Array>)) {
-      if (chunk.usage) {
-        tokens.input = guess.input = chunk.usage.prompt_tokens ?? guess.input
-        tokens.output = chunk.usage.completion_tokens ?? tokens.output
-      }
       const text = textOf(chunk)
-      if (text === '') continue
+      received += text.length
+      const neurons = chunk.usage?.neurons
+      if (neurons !== undefined) told = chunk.choices ? (told ?? 0) + neurons : neurons
+      used.neurons = before + (told ?? guessCost(model, sent, received))
       line += text
-      if (!chunk.usage) tokens.output += text.length / CHARS_PER_TOKEN
       for (let at = line.indexOf('\n'); at >= 0; at = line.indexOf('\n')) {
         yield line.slice(0, at)
         line = line.slice(at + 1)

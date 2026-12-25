@@ -6,6 +6,7 @@ import {
   isSense,
   isTense,
   KIND_CODES,
+  type Kind,
   LINK_CODES,
   POS_CODES,
   ROLE_CODES,
@@ -13,7 +14,15 @@ import {
   SKELETON_KINDS,
 } from './grammar'
 import { isPunct, keyOf } from './tokenize'
-import { ancestorsOf, bracketById, childrenOf, wordIndexes } from './tree'
+import {
+  ancestorsOf,
+  bracketById,
+  childrenOf,
+  countObjects,
+  isCoordinated,
+  verbGroups,
+  wordIndexes,
+} from './tree'
 import type { Analysis, Bracket, Hit, Issue, Reading, Token, Word } from './types'
 
 /** 語の意味に使える字数 */
@@ -183,16 +192,18 @@ export function checkHit(tokens: readonly Token[], h: Hit): Issue[] {
 // 全部そろってから調べる検査
 // ---------------------------------------------------------------------------
 
-/** 全部そろってから調べる(3・7・9) */
-export function checkWhole(tokens: readonly Token[], reading: Reading): Issue[] {
+/** 構造がそろったら調べる(1〜7・9) */
+export function checkStructure(tokens: readonly Token[], reading: Reading): Issue[] {
   return [
+    ...reading.brackets.flatMap((b) => checkBracket(tokens, reading.brackets, b)),
     ...checkCoverage(tokens, reading),
     ...checkPatterns(tokens, reading),
     ...checkLinks(tokens, reading),
+    ...reading.hits.flatMap((h) => checkHit(tokens, h)),
   ]
 }
 
-function checkCoverage(tokens: readonly Token[], { brackets, words }: Reading): Issue[] {
+function checkCoverage(tokens: readonly Token[], { brackets }: Reading): Issue[] {
   const issues: Issue[] = []
   const cover = (parent: Bracket | null) => {
     const level = childrenOf(brackets, parent?.id ?? null)
@@ -208,48 +219,64 @@ function checkCoverage(tokens: readonly Token[], { brackets, words }: Reading): 
   for (const b of brackets) {
     if (SKELETON_KINDS.has(b.kind) && wordIndexes(tokens, b.from, b.to).length > 1) cover(b)
   }
-  for (const i of wordIndexes(tokens, 0, tokens.length - 1)) {
-    if (!words.some((w) => w.i === i && w.gloss !== ''))
-      issues.push({ check: 3, message: `${textOf(tokens, i)} に意味がない` })
-  }
   return issues
 }
 
-function checkPatterns(tokens: readonly Token[], reading: Reading): Issue[] {
-  const { brackets, links } = reading
-  const issues: Issue[] = []
-  /** 形式目的語が指している、本当の目的語 */
-  const real = new Set(
-    links
-      .filter((l) => l.type === '形式主語・形式目的語')
-      .flatMap((l) => l.parts.slice(1).map(([from, to]) => `${from}-${to}`)),
+/** 語の意味がそろったら調べる(1・3・4・8) */
+export function checkWords(tokens: readonly Token[], { words }: Reading): Issue[] {
+  const missing = wordIndexes(tokens, 0, tokens.length - 1).filter(
+    (i) => !words.some((w) => w.i === i && w.gloss !== ''),
   )
-  const parents = new Set(brackets.map((b) => b.parent))
-  for (const parent of parents) {
-    const level = childrenOf(brackets, parent)
-    const verbs = level.filter((b) => b.role === 'V' && b.pattern !== null)
-    for (const [n, v] of verbs.entries()) {
-      const start = n === 0 ? 0 : v.from
-      const end = verbs[n + 1]?.from ?? Number.POSITIVE_INFINITY
+  return [
+    ...words.flatMap((w) => checkWord(tokens, w)),
+    ...missing.map((i) => ({ check: 3, message: `${textOf(tokens, i)} に意味がない` })),
+  ]
+}
+
+/** 節や分詞句の中に、必ず 1 つはある V */
+const NEEDS_VERB: ReadonlySet<Kind> = new Set<Kind>([
+  '主節',
+  '名詞節',
+  '形容詞節',
+  '副詞節',
+  '不定詞句',
+  '動名詞句',
+  '分詞句',
+  '分詞構文',
+])
+
+function checkPatterns(tokens: readonly Token[], { brackets }: Reading): Issue[] {
+  const issues: Issue[] = []
+  for (const parent of [undefined, ...brackets]) {
+    if (parent && (parent.role === 'V' || isCoordinated(brackets, parent))) continue
+    const level = childrenOf(brackets, parent?.id ?? null)
+    const groups = verbGroups(tokens, level)
+    // いちばん外側に V がなくてよいのは、文ではないものを入れたときだけ
+    const needsVerb = parent
+      ? NEEDS_VERB.has(parent.kind) && level.length > 0
+      : level.length > 1 && level.some((b) => b.role === 'S')
+    if (groups.length === 0 && needsVerb) {
+      const where = parent
+        ? `「${textOf(tokens, parent.from, parent.to)}」の中`
+        : 'いちばん外側の段'
+      issues.push({ check: 7, message: `${where}に、V がない` })
+    }
+    for (const [n, { main, parts }] of groups.entries()) {
+      // 付加疑問(isn't it?)は、続きが省かれている
+      if (main.pattern === null && parent?.role === '挿入') continue
+      const start = n === 0 ? 0 : (parts[0]?.from ?? main.from)
+      const end = groups[n + 1]?.parts[0]?.from ?? Number.POSITIVE_INFINITY
       const mine = level.filter((b) => b.from >= start && b.from < end)
-      const o =
-        mine.filter((b) => b.role === 'O' && !real.has(`${b.from}-${b.to}`)).length +
-        (v.objectAt === null ? 0 : 1) +
-        (isPassive(v.sense) ? 1 : 0)
-      const c = mine.filter((b) => b.role === 'C').length
-      const want = SENTENCE_PATTERNS.find((p) => p.n === v.pattern)
-      if (!want || (o === want.o && c === want.c)) continue
-      const passive = isPassive(v.sense) ? '(受動態の分を足した数)' : ''
+      const { o, c } = countObjects(tokens, mine, main)
+      const want = SENTENCE_PATTERNS.find((p) => p.n === main.pattern)
+      if (want && o === want.o && c === want.c) continue
+      const verb = textOf(tokens, main.from, main.to)
+      const passive = isPassive(main.sense) ? '(受動態の分を足した数)' : ''
       issues.push({
         check: 7,
-        message: `「${textOf(tokens, v.from, v.to)}」は第 ${v.pattern} 文型なのに、O が ${o} つ${passive}、C が ${c} つある`,
+        message: `「${verb}」は、O が ${o} つ${passive}、C が ${c} つあり、${want ? `第 ${want.n} 文型` : '5 つの文型'}に合わない`,
       })
     }
-  }
-  for (const level of [null, ...brackets.filter((b) => b.kind === '主節' && b.role === null)]) {
-    const verbs = childrenOf(brackets, level?.id ?? null).filter((b) => b.role === 'V')
-    if (verbs.length > 0 && verbs.every((v) => v.pattern === null))
-      issues.push({ check: 7, message: '主節の動詞に、文型がない' })
   }
   return issues
 }
@@ -270,14 +297,10 @@ function checkLinks(tokens: readonly Token[], { links }: Reading): Issue[] {
 // ---------------------------------------------------------------------------
 
 /** 1 つの読みを全部調べる */
-export function checkReading(tokens: readonly Token[], reading: Reading): Issue[] {
-  const each = [
-    ...reading.brackets.flatMap((b) => checkBracket(tokens, reading.brackets, b)),
-    ...reading.words.flatMap((w) => checkWord(tokens, w)),
-    ...reading.hits.flatMap((h) => checkHit(tokens, h)),
-  ]
-  return [...each, ...checkWhole(tokens, reading)]
-}
+export const checkReading = (tokens: readonly Token[], reading: Reading): Issue[] => [
+  ...checkStructure(tokens, reading),
+  ...checkWords(tokens, reading),
+]
 
 /** 解析結果を全部調べる。空なら合格 */
 export const checkAnalysis = ({ tokens, readings }: Analysis): Issue[] =>

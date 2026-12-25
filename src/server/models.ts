@@ -2,7 +2,7 @@
 
 export type Model = {
   id: string
-  /** 100 万トークンあたりのニューロン。入力と出力 */
+  /** 100 万トークンあたりのニューロン。使った量が知らされなかったときの見積もりにだけ使う */
   input: number
   output: number
   /** 答える前の推論を切るなど、モデルごとの設定 */
@@ -31,7 +31,9 @@ export const STRONG: Model = {
  */
 export const BUDGET = { day: 9_500, month: 300_000 }
 
-export type Tokens = { input: number; output: number }
+/** 日本語と英語が混ざった文での実測 */
+const CHARS_PER_TOKEN = 3
 
-export const costOf = (model: Model, tokens: Tokens): number =>
-  (tokens.input * model.input + tokens.output * model.output) / 1_000_000
+/** 送った文字と届いた文字の数から、使ったニューロンを見積もる */
+export const guessCost = (model: Model, sent: number, received: number): number =>
+  (sent * model.input + received * model.output) / CHARS_PER_TOKEN / 1_000_000

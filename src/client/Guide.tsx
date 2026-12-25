@@ -91,7 +91,7 @@ export function Guide() {
               <li key={r.text}>
                 <b>{r.text}</b>
                 <ul>
-                  {r.details.map((d) => (
+                  {[...r.details, ...(r.derived ?? [])].map((d) => (
                     <li key={d}>{d}</li>
                   ))}
                 </ul>

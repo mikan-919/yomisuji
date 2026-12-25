@@ -10,8 +10,8 @@ import {
 } from '../../src/client/session'
 import { readCorpus } from '../../src/shared/corpus'
 import type { AnalyzeEvent } from '../../src/shared/events'
-import { AnalysisReader, writeAnalysis } from '../../src/shared/format'
 import { RULES_VERSION } from '../../src/shared/grammar'
+import { SketchReader, writeAnswer } from '../../src/shared/sketch'
 
 const entries = ['data/patterns.txt', 'data/home.txt', 'test/shared/structures.txt'].flatMap((f) =>
   readCorpus(readFileSync(f, 'utf8')),
@@ -25,8 +25,8 @@ const entryOf = (id: string) => {
 /** サーバーが送る順に並べた出来事 */
 function eventsOf(id: string): AnalyzeEvent[] {
   const e = entryOf(id)
-  const reader = new AnalysisReader(e.tokens)
-  const lines = writeAnalysis(e.tokens, e, { style: 'levels' }).split('\n')
+  const reader = new SketchReader(e.tokens)
+  const lines = writeAnswer(e.tokens, e).split('\n')
   const events = [...lines.flatMap((l) => reader.push(l)), ...reader.finish()]
   return events.filter((x) => x.type !== 'refused')
 }
@@ -42,7 +42,16 @@ describe('解析中の状態', () => {
       { type: 'done' },
     ])
     expect(s).toMatchObject({ id: 'x', status: 'done', error: null })
-    expect(analysisOf(s, RULES_VERSION)).toEqual({ version: RULES_VERSION, tokens, readings, why })
+    expect(analysisOf(s, RULES_VERSION)).toEqual({
+      version: RULES_VERSION,
+      tokens,
+      why,
+      // 典型構文の、この文での意味は、解説と一緒に届く
+      readings: readings.map((r) => ({
+        ...r,
+        hits: r.hits.map((h) => ({ ...h, meaning: '' })),
+      })),
+    })
   })
 
   it('文は、サーバーの答えを待たずに出る', () => {

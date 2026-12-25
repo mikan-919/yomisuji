@@ -258,13 +258,13 @@ P18 which..ago 30年前に2人の兄弟がガレージで創業したのだが
 One of the reasons why young people leave this village is that there are few jobs that allow them to use the skills they learned at college.
 
 S:NP[One PP>One[of the reasons ADJCL[M:ADVP:理由>leave[why] S:NP[young people] V:3:現在[leave] O:NP[this village]]]] V:2:現在[is] C:NCL[J[that] M:ADVP:場所>are[there] V:1:現在[are] S:NP[few jobs ADJCL[S:NP[that] V:5:現在[allow] O:NP[them] C:INF[V:3[to use] O:NP[the skills ADJCL[S:NP[they] V:3:過去@skills[learned] M:PP:場所>learned[at college]]]]]]].
-P24 jobs..college その仕事のおかげで、大学で学んだ技能を使える(ような仕事)
+P24 16..college その仕事のおかげで、大学で学んだ技能を使える(ような仕事)
 
 ## LONG-11
 It is often said that children who are read to by their parents every night develop a larger vocabulary and do better at school than other children.
 
 S:NP#it[It] V:3:現在・受動態[is often said] S:NCL#it[J[that] S:NP[children ADJCL[S:NP[who] V:3:現在・受動態[are read to] M:PP:動作主>read[by their parents] M:NP:頻度>read[every night]]] V:3:現在[develop] O:NP[a larger vocabulary] J[and] V:1:現在[do] M:ADVP:様態>do[better] M:PP:場所>do[at school] M:PP:比較>larger[than other children]].
-P04 It..children 毎晩親に読み聞かせてもらう子どものほうが語彙も成績も伸びると、よく言われる
+P04 It..26 毎晩親に読み聞かせてもらう子どものほうが語彙も成績も伸びると、よく言われる
 
 ## LONG-12
 The police officer standing at the corner told us that the road to the airport had been closed because a truck carrying fruit had turned over.

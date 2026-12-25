@@ -64,7 +64,7 @@ that conj 〜したのは
 broke v 割った
 the art その
 window n 窓を
-P05 It..that 窓を割ったのはケンだ
+P05 It..window 窓を割ったのはケンだ
 
 ## P06
 I found it hard to wake up early.
@@ -190,7 +190,7 @@ seen ved 見た
 such adj こんな >view
 a art 1つの
 view n 景色を
-P14 Never..seen こんな景色は一度も見たことがない
+P14 Never..view こんな景色は一度も見たことがない
 
 ## P15
 If I had time, I would join you.
@@ -286,7 +286,7 @@ all adj すべての >birds
 birds n 鳥が
 can aux 〜できる
 fly v 飛ぶ
-P21 Not..birds すべての鳥が飛べるとは限らない
+P21 Not..all すべての鳥が飛べるとは限らない
 
 ## P22
 You cannot be too careful when driving.

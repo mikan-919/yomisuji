@@ -15,8 +15,9 @@ import shots from '../data/shots.txt'
 import worker from '../src/server'
 import { MAIN } from '../src/server/models'
 import { readCorpus } from '../src/shared/corpus'
-import { spacedText, writeAnalysis } from '../src/shared/format'
+import { spacedText } from '../src/shared/format'
 import { readNotes } from '../src/shared/notes'
+import { writeAnswer } from '../src/shared/sketch'
 import structures from '../test/shared/structures.txt'
 
 const entries = [patterns, home, shots, structures].flatMap(readCorpus)
@@ -56,12 +57,12 @@ const fakeModel = (speed: number) => ({
     }
 
     const entry = entries.find((e) => [e.sentence, spacedText(e.tokens)].includes(sentence))
-    if (!entry) return reply('S:NP[手元では解析できない]', speed)
+    if (!entry) return reply('S:NP[手元では解析できない] V[文]', speed)
     if (!isNotes) {
-      const answer = writeAnalysis(entry.tokens, entry, { style: 'levels' })
+      const answer = writeAnswer(entry.tokens, entry)
       // 長い文では、1 回目を途中で間違えて、読み直し中の画面を出す
       const broken = entry.id === 'long' && model === MAIN.id
-      return reply(broken ? answer.replace(/\n(?=\w+ v )/, '\n読めない行\n') : answer, speed)
+      return reply(broken ? answer.replace(/(\n\w+) v /, '$1 表にない品詞 ') : answer, speed)
     }
     const known = written.get(entry.id)
     const keys = [...user.matchAll(/^(2?[bw]\d+) (.*?) = /gm)]

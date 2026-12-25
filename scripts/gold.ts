@@ -1,11 +1,9 @@
 /**
  * 採点用の正解を扱う道具。
  *
- *   bun scripts/gold.ts rules          正解を作る人に渡す規則を出す
- *   bun scripts/gold.ts diff <A> <B>   2 つの正解の食い違いを並べる
+ *   bun scripts/gold.ts <A> <B>   2 つの正解の食い違いを並べる
  */
 import { readFileSync } from 'node:fs'
-import { ANNOTATION_GUIDE } from '../src/server/prompt'
 import { type Entry, readCorpus } from '../src/shared/corpus'
 import { differences } from './compare'
 
@@ -46,8 +44,7 @@ function diff(fileA: string, fileB: string) {
 }
 
 if (import.meta.main) {
-  const [command, a = '', b = ''] = process.argv.slice(2)
-  if (command === 'rules') console.log(ANNOTATION_GUIDE)
-  else if (command === 'diff') diff(a, b)
-  else console.log('使い方: bun scripts/gold.ts rules | diff <A> <B>')
+  const [a, b] = process.argv.slice(2)
+  if (a && b) diff(a, b)
+  else console.log('使い方: bun scripts/gold.ts <A> <B>')
 }
