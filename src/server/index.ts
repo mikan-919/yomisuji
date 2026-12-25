@@ -42,9 +42,15 @@ import { failure, single, streaming } from './stream'
 
 const app = new Hono<{ Bindings: Env }>()
 
+const error = (code: ErrorCode): ErrorEvent => ({ type: 'error', code })
+
 app.use('/api/*', bodyLimit({ maxSize: 8 * 1024 }))
 
-const error = (code: ErrorCode): ErrorEvent => ({ type: 'error', code })
+/** ほかのサイトのページから、見ている人の回数や無料枠を使われないようにする */
+app.use('/api/*', async (c, next) => {
+  if (c.req.header('sec-fetch-site') === 'cross-site') return single(error('failed'), 403)
+  await next()
+})
 
 /** 送られてきた JSON。読めなければ空とみなす */
 const bodyOf = async (c: Context): Promise<Record<string, unknown>> => {

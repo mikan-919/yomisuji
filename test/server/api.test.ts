@@ -162,6 +162,16 @@ describe('上限', () => {
     expect(ai.calls).toHaveLength(0)
   })
 
+  it('ほかのサイトのページからは使えない', async () => {
+    const ai = fakeAi(good)
+    const response = await call(ai, '/api/analyze', {
+      headers: { 'sec-fetch-site': 'cross-site', 'content-type': 'text/plain' },
+      body: { text: sentence },
+    })
+    expect(response.status).toBe(403)
+    expect(ai.calls).toHaveLength(0)
+  })
+
   it('IP アドレスと端末の番号は、そのまま残さない', async () => {
     await analyze(fakeAi(good), sentence)
     const rows = JSON.stringify(await db.select().from(visitors))
